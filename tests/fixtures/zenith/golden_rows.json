@@ -1,0 +1,54 @@
+{
+  "institution": "Zenith Bank",
+  "fixture_nature": "synthetic_realistically_faithful",
+  "account_name": "Zenith Individual Account",
+  "currency": "NGN",
+  "opening_balance": 100000.00,
+  "closing_balance": 230750.50,
+  "total_credit": 151250.50,
+  "total_debit": 20500.00,
+  "net_cashflow": 130750.50,
+  "rows_count": 4,
+  "rows": [
+    {
+      "date": "2026-11-10",
+      "description": "CHOPNOWNOW RESTAURANT LEKKI",
+      "amount": 8500.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Food",
+      "balance": 91500.00
+    },
+    {
+      "date": "2026-11-11",
+      "description": "FREELANCE DESIGN GIG PAYMENT",
+      "amount": 150000.00,
+      "direction": "credit",
+      "type_label": "income",
+      "suggested_kind": "income",
+      "category": "Freelance",
+      "balance": 241500.00
+    },
+    {
+      "date": "2026-11-12",
+      "description": "EKEDC ELECTRICITY BILL TOKEN",
+      "amount": 12000.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Utilities",
+      "balance": 229500.00
+    },
+    {
+      "date": "2026-11-13",
+      "description": "MONTHLY SAVINGS INTEREST CREDIT",
+      "amount": 1250.50,
+      "direction": "credit",
+      "type_label": "interest income",
+      "suggested_kind": "income",
+      "category": "Investment & Savings Interest",
+      "balance": 230750.50
+    }
+  ]
+}

@@ -1,12 +1,1890 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NaijaPocket — Your Money. Your Control.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="app.js"></script></head>
-<body><aside class="sidebar"><div class="brand"><b>N</b> naija<span>pocket</span></div><small>MENU</small><nav><a class="active">▦ &nbsp; Overview</a><a>↕ &nbsp; Transactions</a><a>◫ &nbsp; Budgets</a><a>◎ &nbsp; Savings goals</a><a>▥ &nbsp; Reports</a></nav><div class="side-note">Small steps add up.<p>Build healthier money habits, one day at a time.</p></div><button id="logout">↪ Log out</button></aside>
-<main><header><div><small>YOUR MONEY, YOUR DAY</small><h1 id="greeting">Good afternoon 👋</h1><p>Here's your financial snapshot.</p></div><div class="user"><b id="avatar">N</b><span id="userName">Guest</span></div></header>
-<section id="auth" class="auth"><div><label>YOUR MONEY, IN ONE PLACE</label><h2>Make every naira <i>count.</i></h2><p>Track your spending, plan your budget and move closer to your goals.</p></div><form id="authForm"><div class="tabs"><button type="button" id="signupTab" class="selected">Create account</button><button type="button" id="loginTab">Log in</button></div><label id="nameLabel">Full name<input id="name" placeholder="Your name"></label><label>Email<input id="email" type="email" required placeholder="you@example.com"></label><label>Password<input id="password" type="password" minlength="8" required placeholder="At least 8 characters"></label><button class="primary" id="authSubmit">Create my account →</button><small id="authMessage">Use your Supabase account to get started.</small></form></section>
-<div id="dashboard" class="hidden"><section class="stats"><article class="balance"><small>AVAILABLE BALANCE</small><strong id="balance">₦0.00</strong><p>Based on recorded transactions</p></article><article><small>TOTAL INCOME</small><strong id="income">₦0.00</strong><p>This month</p></article><article><small>TOTAL EXPENSES</small><strong id="expenses">₦0.00</strong><p>This month</p></article><article><small>SAVINGS GOALS</small><strong id="saved">₦0.00</strong><p>Saved towards goals</p></article></section>
-<section class="columns"><article class="panel"><div class="heading"><div><h3>Recent transactions</h3><p>Keep an eye on where your money goes.</p></div><button class="link" id="addTx">+ Add new</button></div><div id="transactions" class="empty">No transactions yet.</div></article><article class="panel"><div class="heading"><div><h3>Monthly budgets</h3><p>Your spending plan.</p></div><button class="link" id="addBudget">+ Create</button></div><div id="budgets" class="empty">No budgets yet.</div></article></section>
-<article class="panel"><div class="heading"><div><h3>Your savings goals</h3><p>Every contribution moves you forward.</p></div><button class="link" id="addGoal">+ New goal</button></div><div id="goals" class="goal-grid empty">Create a goal to start tracking progress.</div></article></div>
-<footer>© 2026 NaijaPocket <span>Built for better money habits in Nigeria.</span></footer></main>
-<dialog id="entry"><form id="entryForm"><button type="button" class="x" id="close">×</button><h3 id="entryTitle">Add item</h3><div id="fields"></div><button class="primary">Save</button><p id="entryMessage"></p></form></dialog></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#3730A3">
+  <meta name="description" content="A calmer, clearer way to manage your money in Nigeria. Track spending, plan budgets, manage Ajo savings, and reach your goals.">
+  <title>NaijaPocket — Your Money. Your Control. Your Future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Public area: marketing landing page -->
+  <div id="publicSite">
+    <header class="public-header">
+      <a class="brand" href="#top" aria-label="NaijaPocket home"><b>N</b><span>naija</span>pocket</a>
+      <nav class="public-nav" aria-label="Public navigation">
+        <a href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#blog">Blog &amp; News</a>
+        <a href="#education-showcase">Financial Education</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="text-btn" data-auth="login">Sign In</button>
+        <button type="button" class="primary small" data-auth="signup">Get Started <span>→</span></button>
+        <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SMART, NIGERIAN-FIRST &amp; SIMPLE</div>
+          <h1>Your money deserves<br>a <em>clearer</em> direction.</h1>
+          <p class="hero-lede">Built for students, traders, freelancers, salary earners, and businesses. Track personal vs business cash, monitor Ajo/Esusu, simulate big purchases, and plan with confidence.</p>
+          <div class="hero-actions">
+            <button type="button" class="primary large" data-auth="signup">Start your money journey <span>→</span></button>
+            <button type="button" class="secondary large" data-auth="login">I already have an account</button>
+          </div>
+          <div class="trust-line"><span class="trust-icon">✓</span> Your records stay private. Sign in or create an account to start.</div>
+        </div>
+        <div class="hero-art" aria-label="Illustrative preview of personal finance dashboard">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="float-tag tag-top"><span>↗</span> Small steps. Real progress.</div>
+          <div class="preview-card">
+            <div class="preview-top"><div><span class="preview-kicker">YOUR MONEY SNAPSHOT</span><h3>A little more clarity.</h3></div><div class="preview-mark">N</div></div>
+            <div class="preview-balance"><span>RECORDED MONTHLY OVERVIEW</span><strong>₦  — — —</strong><small>Figures based on your recorded records.</small></div>
+            <div class="preview-bars"><div class="bar-label"><span>Income</span><i></i></div><div class="bar-label"><span>Spending</span><i class="short"></i></div><div class="bar-label"><span>Savings</span><i class="tiny"></i></div></div>
+            <div class="preview-bottom"><div class="preview-round">◎</div><div><b>Personal &amp; Business Balance</b><small>Build habits that feel right for you.</small></div><span class="preview-arrow">↗</span></div>
+          </div>
+          <div class="float-tag tag-bottom"><span class="spark">✦</span> Made for everyday naira life</div>
+          <div class="hero-sparkle sparkle-one">✳</div><div class="hero-sparkle sparkle-two">✦</div>
+        </div>
+      </section>
+
+      <!-- Public Live Financial Market Ticker Strip (Phase 7B) -->
+      <div class="market-overview-strip wrap public-market-ticker" id="publicMarketTicker">
+        <div class="ticker-left">
+          <span class="ticker-badge" id="publicTickerBadge">⚡ Live Market Rates</span>
+          <div class="ticker-rates">
+            <span class="rate-item"><b>USD / NGN:</b> <strong id="pubTickerUSD">—</strong></span>
+            <span class="rate-item"><b>GBP / NGN:</b> <strong id="pubTickerGBP">—</strong></span>
+            <span class="rate-item"><b>EUR / NGN:</b> <strong id="pubTickerEUR">—</strong></span>
+            <span class="rate-item"><b>Inflation:</b> <strong id="pubTickerInflation">—</strong></span>
+            <span class="rate-item"><b>BTC:</b> <strong id="pubTickerBTC">—</strong></span>
+          </div>
+        </div>
+        <a href="#blog" class="link-forward" style="font-size:12px; font-weight:700;">Live Market Wire ↓</a>
+      </div>
+
+      <section class="value-strip wrap" id="features">
+        <div><span class="value-icon">↕</span><b>Know where it goes</b><small>Personal &amp; business spending separated clearly.</small></div>
+        <div><span class="value-icon">◫</span><b>Plan with confidence</b><small>Monthly budgets, recurring bills &amp; emergency buffers.</small></div>
+        <div><span class="value-icon">◎</span><b>Ajo &amp; Goal Milestones</b><small>Track rotational savings and targets with zero hidden fees.</small></div>
+      </section>
+
+      <section class="how-section" id="how">
+        <div class="wrap how-inner">
+          <div class="section-heading"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>A better money routine<br>starts with <em>three steps.</em></h2></div>
+          <div class="steps">
+            <article><span>01</span><h3>Choose your profile</h3><p>Freelancer, salary earner, trader, or student.</p></article>
+            <article><span>02</span><h3>Bring records into focus</h3><p>Add income, expenses, bills, and Ajo milestones.</p></article>
+            <article><span>03</span><h3>Make confident decisions</h3><p>Check "Can I Afford It?" and review your health score.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Public Financial Education Showcase -->
+      <section class="public-education-section wrap" id="education-showcase">
+        <div class="section-heading">
+          <div class="eyebrow">PRACTICAL MONEY WISDOM</div>
+          <h2>Financial Education for Nigerian Realities</h2>
+          <p>Clear, fluff-free concepts designed to protect your hard-earned naira against inflation, interest traps, and unplanned leakages.</p>
+        </div>
+        <div class="edu-showcase-grid">
+          <article class="edu-showcase-card">
+            <span class="edu-card-icon">🛡️</span>
+            <h3>Inflation Shielding</h3>
+            <p>How to adapt bi-weekly budget buckets and inventory non-perishable food essentials to beat rapid price changes.</p>
+            <a href="#blog" class="link-forward" data-edu-slug="mastering-your-money-in-inflation">Read inflation guide →</a>
+          </article>
+          <article class="edu-showcase-card">
+            <span class="edu-card-icon">🤝</span>
+            <h3>Ajo &amp; Esusu Mastery</h3>
+            <p>Combine the social discipline of rotational savings with dedicated emergency vaults to protect against time-value loss.</p>
+            <a href="#blog" class="link-forward" data-edu-slug="ajo-esusu-vs-high-yield-savings">Read Ajo analysis →</a>
+          </article>
+          <article class="edu-showcase-card">
+            <span class="edu-card-icon">⚖️</span>
+            <h3>True Cost of Borrowing</h3>
+            <p>The mathematical difference between flat rate and reducing balance loans—why a 20% flat rate loan might actually cost 38% APR.</p>
+            <a href="#blog" class="link-forward" data-edu-slug="reducing-balance-vs-flat-rate-loans">Read borrowing guide →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="privacy-section wrap" id="about">
+        <div class="privacy-symbol">⌑<span>✓</span></div>
+        <div>
+          <div class="eyebrow">PRIVATE BY DEFAULT</div>
+          <h2>Your money story is<br><em>yours to see.</em></h2>
+          <p>NaijaPocket keeps your personal financial workspace behind your account. Your dashboard and records are never shown publicly without verified authentication.</p>
+          <button type="button" class="secondary" data-auth="signup">Create your private space <span>→</span></button>
+        </div>
+      </section>
+
+      <!-- Public Blog Section (Phase 7B) -->
+      <section class="public-blog-section wrap" id="blog">
+        <div class="section-heading">
+          <div class="eyebrow">FINANCIAL INTELLIGENCE &amp; EDITORIAL GUIDES</div>
+          <h2>The NaijaPocket Blog</h2>
+          <p>Practical, human-written guides for navigating Nigerian personal finance, currency shifts, budgeting, and wealth building.</p>
+        </div>
+        <div class="blog-controls">
+          <div class="blog-filter-tabs" id="publicBlogFilterTabs">
+            <button type="button" class="blog-tab active" data-tab="all">All Articles &amp; News</button>
+            <button type="button" class="blog-tab" data-tab="news">⚡ Live Market News</button>
+            <button type="button" class="blog-tab" data-tab="featured">Featured Guides</button>
+            <button type="button" class="blog-tab" data-tab="latest">Latest</button>
+            <button type="button" class="blog-tab" data-tab="trending">Trending</button>
+          </div>
+          <div class="blog-categories-pills" id="publicBlogCategoryPills">
+            <button type="button" class="category-pill active" data-category="">All Categories</button>
+          </div>
+          <div class="blog-search-box">
+            <input type="search" id="publicBlogSearch" placeholder="Search guides, inflation, Ajo, budgeting, crypto, stocks..." />
+          </div>
+        </div>
+
+        <!-- Live Financial News Wire Banner -->
+        <div class="public-news-wire" id="publicNewsWire">
+          <div class="wire-header">
+            <span>⚡ <b>Live Market Wire</b> via MarketAux &amp; Finnhub</span>
+            <span class="badge" id="wireFreshnessBadge">Live Data</span>
+          </div>
+          <div class="wire-items" id="publicNewsWireItems"></div>
+        </div>
+
+        <div id="publicBlogGrid" class="blog-grid">
+          <!-- Dynamic blog articles injected here -->
+        </div>
+        <div class="blog-pagination" style="text-align:center; margin-top:28px;">
+          <button type="button" class="secondary" id="blogLoadMoreBtn">Load More Articles ↓</button>
+        </div>
+      </section>
+
+      <section class="closing-cta wrap">
+        <div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>Small steps add up.</h2><p>Start building a healthier relationship with your money.</p></div>
+        <button type="button" class="light-btn" data-auth="signup">Get started for free <span>→</span></button>
+      </section>
+    </main>
+    <footer class="public-footer wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top"><b>N</b><span>naija</span>pocket</a>
+        <div class="footer-links">
+          <a href="#blog">Blog &amp; Knowledge</a>
+          <a href="#why">Why NaijaPocket</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NaijaPocket. Built for better money habits in Nigeria. Default currency NGN (₦).</span>
+        <span>Records-only platform. Does not hold, transfer, lend or invest user funds.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Blog Article Reader Dialog (Phase 7B) -->
+  <dialog id="blogArticleModal" class="blog-modal">
+    <div class="blog-modal-header">
+      <div class="blog-modal-badges">
+        <span class="badge" id="modalArticleCategory">Category</span>
+        <span class="badge-type" id="modalArticleType">Original Guide</span>
+      </div>
+      <button type="button" class="dialog-close" id="closeBlogModal" aria-label="Close">×</button>
+    </div>
+    <h1 id="modalArticleTitle">Article Title</h1>
+    <div class="blog-modal-meta">
+      <span id="modalArticleAuthor">Author</span> · <span id="modalArticleDate">Date</span> · <span id="modalArticleReadingTime">3 min read</span>
+    </div>
+    <hr class="modal-divider" />
+    <div class="blog-modal-body" id="modalArticleBody"></div>
+    <div class="blog-share-bar">
+      <span>Share this guide:</span>
+      <button type="button" class="share-btn" id="shareCopyBtn" title="Copy link to clipboard">🔗 Copy Link</button>
+      <button type="button" class="share-btn share-whatsapp" id="shareWhatsAppBtn" title="Share via WhatsApp">💬 WhatsApp</button>
+      <button type="button" class="share-btn share-twitter" id="shareTwitterBtn" title="Share on X / Twitter">𝕏 Post</button>
+      <span id="shareToast" class="share-toast hidden">Copied to clipboard!</span>
+    </div>
+    <div class="blog-modal-footer">
+      <div class="related-articles-box" id="modalRelatedArticles"></div>
+      <button type="button" class="secondary" id="closeBlogModalBottom">Close Reader</button>
+    </div>
+  </dialog>
+
+  <!-- Authentication dialog modal -->
+  <dialog id="authDialog" class="auth-dialog">
+    <button class="dialog-close" id="authClose" aria-label="Close">×</button>
+    <div class="auth-brand"><b>N</b> naijapocket</div>
+    <div class="auth-intro">
+      <div class="eyebrow">YOUR PRIVATE MONEY SPACE</div>
+      <h2 id="authHeading">Take the first step.</h2>
+      <p id="authSubheading">Create your account and make room for more financial clarity.</p>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" id="signupTab" class="selected">Create account</button>
+      <button type="button" id="loginTab">Log in</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="field" id="nameLabel">
+        <label for="name">Full name</label>
+        <input id="name" autocomplete="name" placeholder="What should we call you?">
+      </div>
+      <div class="field" id="emailGroup">
+        <label for="email">Email address</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="field" id="passwordGroup">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input id="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters (letters & numbers)">
+          <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false" data-target="password" tabindex="0">👁</button>
+        </div>
+        <div id="passwordStrengthMsg" class="pw-strength-msg" aria-live="polite">Must be at least 8 characters with at least one letter and one number</div>
+      </div>
+      <div class="field" id="confirmPasswordGroup">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="pw-wrap">
+          <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password">
+          <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false" data-target="confirmPassword" tabindex="0">👁</button>
+        </div>
+        <div id="passwordMatchMsg" class="pw-match-msg" aria-live="polite"></div>
+      </div>
+      <div class="field" id="consentGroup">
+        <label class="consent-checkbox-label" for="termsConsent">
+          <input type="checkbox" id="termsConsent" required>
+          <span>I agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a> (NDPA compliant).</span>
+        </label>
+      </div>
+      <button class="primary auth-submit" id="authSubmit">Create my account <span>→</span></button>
+      <div id="resendVerificationContainer" class="resend-verification-box hidden">
+        <span>Didn't receive the email or link expired?</span>
+        <button type="button" id="resendVerificationBtn" class="link-btn">✉ Resend confirmation email</button>
+      </div>
+      <p class="auth-message" id="authMessage">Your information is protected behind your account.</p>
+    </form>
+    <div class="auth-foot">By continuing, you agree to use NaijaPocket responsibly.</div>
+  </dialog>
+
+  <!-- Private application dashboard shell -->
+  <div id="privateApp" class="private-app hidden">
+    <aside class="sidebar">
+      <div class="brand"><b>N</b> naija<span>pocket</span></div>
+      <small>YOUR SPACE</small>
+      <nav id="sidebarNav" aria-label="Sidebar navigation">
+        <a class="nav-item active" data-view="overview" title="Overview"><span class="nav-icon">▦</span> <span class="nav-text">Overview</span></a>
+        <a class="nav-item" data-view="transactions" title="Transactions"><span class="nav-icon">↕</span> <span class="nav-text">Transactions</span></a>
+        <a class="nav-item" data-view="budgets" title="Budgets &amp; Bills"><span class="nav-icon">◫</span> <span class="nav-text">Budgets &amp; Bills</span></a>
+        <a class="nav-item" data-view="goals" title="Savings &amp; Ajo"><span class="nav-icon">◎</span> <span class="nav-text">Savings &amp; Ajo</span></a>
+        <a class="nav-item" data-view="loans" title="Loan &amp; Affordability"><span class="nav-icon">🧮</span> <span class="nav-text">Loans &amp; Affordability</span></a>
+        <a class="nav-item" data-view="reports" title="Reports &amp; Intelligence"><span class="nav-icon">▥</span> <span class="nav-text">Intelligence &amp; Reports</span></a>
+        <a class="nav-item" data-view="education" title="Financial Education"><span class="nav-icon">🎓</span> <span class="nav-text">Education Centre</span></a>
+        <a class="nav-item" data-view="market" title="Market &amp; FX"><span class="nav-icon">📈</span> <span class="nav-text">Market &amp; FX</span></a>
+        <a class="nav-item" data-view="blog" title="Blog &amp; Knowledge"><span class="nav-icon">📰</span> <span class="nav-text">Blog &amp; News</span></a>
+        <a class="nav-item" data-view="coach" title="Pocket Coach"><span class="nav-icon">🤖</span> <span class="nav-text">Pocket Coach</span></a>
+      </nav>
+      <div class="side-note">Small steps add up.<p>Build healthier money habits, one day at a time.</p></div>
+      <button type="button" id="logout">↪ Log out</button>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div>
+          <small>YOUR MONEY, YOUR DAY</small>
+          <h1 id="greeting">Welcome back 👋</h1>
+          <p id="appSubhead">Here's your recorded financial snapshot.</p>
+        </div>
+        <div class="user">
+          <div class="notif-wrapper">
+            <button type="button" class="profile-pill-btn notif-bell-btn" id="notifBellBtn" title="Notifications" aria-label="Notifications">
+              🔔 <span id="notifBadge" class="notif-badge hidden">0</span>
+            </button>
+            <div id="notifDropdown" class="notif-dropdown hidden">
+              <div class="notif-header">
+                <strong>Notifications</strong>
+                <button type="button" class="notif-text-btn" id="notifMarkAllReadBtn">Mark all read</button>
+              </div>
+              <div id="notifList" class="notif-list">
+                <div class="empty">No notifications yet.</div>
+              </div>
+              <div class="notif-footer">
+                <button type="button" class="notif-text-btn" id="openNotifPrefsBtn">⚙️ Notification Settings</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="profile-pill-btn" id="openOnboardingBtn" title="Guided Financial Setup">
+            ✨ Setup Guide
+          </button>
+          <button type="button" class="profile-pill-btn" id="profileSelectorBtn" title="Change financial persona">
+            👤 <span id="currentProfileLabel">General Finance</span>
+          </button>
+          <b id="avatar">N</b>
+          <span id="userName">Member</span>
+        </div>
+      </header>
+
+      <!-- 1. Overview View (Phase 2) -->
+      <section id="view-overview" class="dash-view active">
+        <!-- Live Market & Macro Ticker Strip -->
+        <div class="market-overview-strip" id="overviewMarketTicker">
+          <div class="ticker-left">
+            <span class="ticker-badge" id="tickerBadge">Official Rates</span>
+            <div class="ticker-rates">
+              <span class="rate-item"><b>USD / NGN:</b> <strong id="tickerUSD">—</strong></span>
+              <span class="rate-item"><b>GBP / NGN:</b> <strong id="tickerGBP">—</strong></span>
+              <span class="rate-item"><b>EUR / NGN:</b> <strong id="tickerEUR">—</strong></span>
+              <span class="rate-item"><b>Inflation:</b> <strong id="tickerInflation">—</strong></span>
+            </div>
+          </div>
+          <button type="button" class="link view-all-link" data-view="market" style="font-size:12px;">Market &amp; FX Intelligence →</button>
+        </div>
+
+        <!-- Data Health & Completeness Indicators (Core Financial Data Module) -->
+        <div id="dataHealthStrip" class="panel data-health-strip">
+          <div class="data-health-left">
+            <span class="data-health-icon">📊</span>
+            <div>
+              <div class="data-health-title">
+                <b>Financial Records Status:</b> <span id="healthConfidenceLabel" class="badge-normal">Based on what you recorded</span>
+              </div>
+              <p id="healthSourceSummary">Sources: 0 manual records · 0 cash entries · 0 statement imports.</p>
+            </div>
+          </div>
+          <div class="data-health-right">
+            <span id="storageModeBadge" class="health-kpi-pill" title="Database persistence engine">Storage: Verifying…</span>
+            <span class="health-kpi-pill">Last Record: <b id="healthLastTxDate">None</b></span>
+            <button type="button" class="badge-warning clickable hidden" id="healthReviewBadge" title="Transactions awaiting approval">0 Awaiting Review</button>
+            <button type="button" class="badge-danger clickable hidden" id="healthDuplicatesBadge" title="Possible duplicate transactions detected">0 Duplicates</button>
+          </div>
+        </div>
+
+        <!-- Thin Data Note (Trust Guardrail) -->
+        <div id="thinDataBanner" class="trust-banner hidden">
+          <span class="trust-banner-icon">ℹ️</span>
+          <div>
+            <b>Recorded figures notice:</b>
+            <p>Your figures represent your recorded entries only. They are not connected to bank accounts and do not reflect unrecorded funds.</p>
+          </div>
+        </div>
+
+        <!-- Persona Focus Banner (Phase 2 Nigerian Context) -->
+        <div id="personaFocusCard" class="panel persona-focus-card">
+          <div class="persona-focus-left">
+            <span class="persona-focus-icon" id="personaFocusIcon">💼</span>
+            <div>
+              <div class="persona-focus-title-row">
+                <h4 id="personaFocusTitle">Salary Earner Focus</h4>
+                <span class="badge-normal" id="personaFocusBadge">Personalized</span>
+              </div>
+              <p id="personaFocusDesc">Pacing spending until your next payday. Ensure essential bills and emergency cushions are funded first.</p>
+            </div>
+          </div>
+          <button type="button" class="link small" id="changePersonaOverviewBtn">Change Persona 👤</button>
+        </div>
+
+        <!-- Tracking Accounts & Balances (Phase 3B Core Data Module) -->
+        <article class="panel accounts-panel">
+          <div class="heading">
+            <div>
+              <h3>Tracking Accounts</h3>
+              <p>Manual balance records for your bank accounts, savings vaults, and cash (No bank credentials or connections).</p>
+            </div>
+            <div class="heading-actions">
+              <button type="button" class="secondary small" id="openCashQuickBtn">💵 Cash Quick Entry</button>
+              <button type="button" class="secondary small" id="openStatementUploadBtn">📄 Import Statement</button>
+              <button type="button" class="secondary small" id="openStatementHistoryBtn">📜 Batch History</button>
+              <button type="button" class="secondary small" id="openAiAdvisorFromOverviewBtn" style="color: #047857; font-weight: 600;">✨ Gemini AI Advisor</button>
+              <button type="button" class="secondary small" id="openReconcileQuickBtn">⚖️ Reconcile</button>
+              <button type="button" class="primary small" id="openAddAccountBtn">+ Add Account</button>
+            </div>
+          </div>
+          <div id="accountsGrid" class="accounts-grid"></div>
+        </article>
+
+        <!-- Overview Period Filter Toolbar -->
+        <div class="overview-toolbar panel">
+          <div class="overview-toolbar-left">
+            <h4>Recorded Financial Summary</h4>
+            <span id="overviewDateRangeLabel" class="badge-normal">This Month</span>
+          </div>
+          <div class="overview-toolbar-right">
+            <div class="overview-filter-group">
+              <select id="overviewPeriodSelect" aria-label="Overview Date Filter">
+                <option value="this_month" selected>This Month</option>
+                <option value="last_month">Last Month</option>
+                <option value="all_time">All Time</option>
+                <option value="custom">Custom Range</option>
+              </select>
+              <div id="overviewCustomRange" class="overview-custom-dates hidden">
+                <input type="date" id="overviewStartDate" aria-label="Start Date" />
+                <span>to</span>
+                <input type="date" id="overviewEndDate" aria-label="End Date" />
+                <button type="button" class="secondary small" id="applyOverviewDateBtn">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="stats stats-5col">
+          <article class="balance"><small>RECORDED AVAILABLE BALANCE</small><strong id="balance">₦0.00</strong><p>Liquid bank &amp; cash accounts</p></article>
+          <article><small>RECORDED INCOME</small><strong id="income">₦0.00</strong><p id="incomePeriodLabel">This month (transfers excluded)</p></article>
+          <article><small>RECORDED EXPENSES</small><strong id="expenses">₦0.00</strong><p id="expensePeriodLabel">This month (transfers excluded)</p></article>
+          <article><small>NET CASH FLOW</small><strong id="netCashflow">₦0.00</strong><p id="netCashflowLabel">Income minus expenses</p></article>
+          <article><small>SAVINGS &amp; AJO MILESTONES</small><strong id="saved">₦0.00</strong><p>Tracked savings (kept separate from cash)</p></article>
+        </section>
+
+        <!-- Monthly Overview & Activity Preview (Phase 2) -->
+        <section class="columns overview-activity-section">
+          <article class="panel">
+            <div class="heading">
+              <div>
+                <h3>Monthly Activity &amp; Cashflow</h3>
+                <p>Recorded monthly trends (Income vs Expenses).</p>
+              </div>
+              <span class="badge-normal" id="overviewActivityMonthsCount">Recent Months</span>
+            </div>
+            <div id="overviewMonthlyBars" class="monthly-bars-container">
+              <div class="empty">No monthly activity recorded yet.</div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="heading">
+              <div>
+                <h3>Spending Overview</h3>
+                <p>Top expense categories for selected period.</p>
+              </div>
+              <button type="button" class="link view-all-link" data-view="reports">Detailed Report →</button>
+            </div>
+            <div id="overviewSpendingBreakdown" class="category-breakdown-list">
+              <div class="empty">No expenses recorded for this period.</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Quick Health Score Mini Card -->
+        <div class="panel health-quick-strip">
+          <div class="health-quick-left">
+            <span class="health-gauge-icon">🛡️</span>
+            <div>
+              <h4>Financial Health Indicator: <span id="overviewHealthBadge" class="badge-normal">Calculating...</span></h4>
+              <p id="overviewHealthNote">Based on recorded spending discipline, budgets and savings cushions.</p>
+            </div>
+          </div>
+          <button type="button" class="secondary small" data-view="reports">View Breakdown →</button>
+        </div>
+
+        <section class="columns">
+          <article class="panel">
+            <div class="heading">
+              <div><h3>Recent transactions</h3><p>Personal &amp; business cash movements.</p></div>
+              <div class="heading-actions">
+                <button type="button" class="link view-all-link" data-view="transactions">View all →</button>
+                <button type="button" class="link" id="addTx">+ Add new</button>
+              </div>
+            </div>
+            <div id="transactions" class="empty">No transactions yet.</div>
+          </article>
+          <article class="panel">
+            <div class="heading">
+              <div><h3>Monthly budgets</h3><p>Spending limits plan.</p></div>
+              <div class="heading-actions">
+                <button type="button" class="link view-all-link" data-view="budgets">View all →</button>
+                <button type="button" class="link" id="addBudget">+ Create</button>
+              </div>
+            </div>
+            <div id="budgets" class="empty">No budgets yet.</div>
+          </article>
+        </section>
+
+        <article class="panel">
+          <div class="heading">
+            <div><h3>Savings goals &amp; Ajo groups</h3><p>Every small contribution builds your foundation.</p></div>
+            <div class="heading-actions">
+              <button type="button" class="link view-all-link" data-view="goals">View all →</button>
+              <button type="button" class="link" id="addGoal">+ New goal</button>
+            </div>
+          </div>
+          <div id="goals" class="goal-grid empty">Create a goal to start tracking progress.</div>
+        </article>
+      </section>
+
+      <!-- 2. Transactions View (Phase 3) -->
+      <section id="view-transactions" class="dash-view hidden">
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>All Transactions</h3>
+              <p>Filter, search, inspect personal vs business records, and log transfers across tracking accounts.</p>
+            </div>
+            <div class="heading-actions">
+              <button type="button" class="secondary small" id="openCashBtn">💵 Cash Quick Entry</button>
+              <button type="button" class="secondary small" id="openStatementImportBtn">📄 Import Statement</button>
+              <button type="button" class="secondary small" id="openStatementHistoryBtn2">📜 Batch History</button>
+              <button type="button" class="secondary small" id="openReconcileBtn">⚖️ Reconcile</button>
+              <button type="button" class="primary small" id="addTxFull">+ Add transaction</button>
+            </div>
+          </div>
+
+          <!-- Income Streams & Irregular Sources (Phase 3) -->
+          <div class="income-sources-card">
+            <div class="income-sources-header">
+              <div>
+                <h4>💼 Income Streams &amp; Irregular Sources</h4>
+                <p>Track multiple earning sources (daily market sales, weekly gigs, monthly salary, occasional consulting).</p>
+              </div>
+              <button type="button" class="secondary small" id="openAddIncomeSourceBtn">+ Add Income Stream</button>
+            </div>
+            <div id="incomeSourcesList" class="income-sources-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="tx-toolbar">
+            <div class="tx-search-bar">
+              <input type="search" id="txSearch" placeholder="Search description or category..." />
+              <select id="txAccountFilter">
+                <option value="">All Accounts</option>
+              </select>
+              <select id="txIncomeSourceFilter">
+                <option value="">All Income Streams</option>
+              </select>
+              <select id="txSourceFilter">
+                <option value="all">All Sources</option>
+                <option value="manual">Manual Entry</option>
+                <option value="statement_import">Statement Import</option>
+                <option value="cash">Cash Record</option>
+                <option value="system_adjustment">System Adjustment</option>
+              </select>
+              <select id="txScopeFilter">
+                <option value="all">All Scopes</option>
+                <option value="personal">Personal Only</option>
+                <option value="business">Business Only</option>
+              </select>
+              <select id="txCatFilter">
+                <option value="">All Categories</option>
+              </select>
+              <select id="txDateFilter">
+                <option value="all">All Dates</option>
+                <option value="this_month">This Month</option>
+                <option value="last_month">Last Month</option>
+              </select>
+              <select id="txSortOrder">
+                <option value="date_desc">Date (Newest first)</option>
+                <option value="date_asc">Date (Oldest first)</option>
+                <option value="amt_desc">Amount (Highest)</option>
+                <option value="amt_asc">Amount (Lowest)</option>
+              </select>
+            </div>
+            <div class="tx-filters">
+              <button type="button" class="filter-pill active" data-tx-filter="all">All Types</button>
+              <button type="button" class="filter-pill" data-tx-filter="income">Income</button>
+              <button type="button" class="filter-pill" data-tx-filter="expense">Expenses</button>
+              <button type="button" class="filter-pill" data-tx-filter="transfer">Transfers ⇄</button>
+            </div>
+          </div>
+
+          <div class="tx-summary-strip">
+            <span>Income: <strong id="txIncomeTotal" class="text-green">₦0.00</strong></span>
+            <span>Expenses: <strong id="txExpenseTotal">₦0.00</strong></span>
+            <span>Net: <strong id="txNetTotal">₦0.00</strong></span>
+            <span class="tx-count-pill">Showing <b id="txCountDisplay">0</b> records</span>
+          </div>
+
+          <div id="transactionsFullList" class="tx-full-list"></div>
+        </article>
+      </section>
+
+      <!-- 3. Budgets & Recurring Bills View (Phase 4) -->
+      <section id="view-budgets" class="dash-view hidden">
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Monthly Budgets</h3>
+              <p>Category limits with approaching (80%) and exceeded (100%) warnings.</p>
+            </div>
+            <button type="button" class="primary small" id="addBudgetFull">+ Create budget</button>
+          </div>
+
+          <div class="budget-month-bar">
+            <button type="button" class="month-nav-btn" id="prevMonthBtn">← Previous Month</button>
+            <div class="budget-month-indicator">
+              <span class="month-icon">📅</span>
+              <strong id="budgetMonthLabel">November 2026</strong>
+            </div>
+            <button type="button" class="month-nav-btn" id="nextMonthBtn">Next Month →</button>
+          </div>
+
+          <div class="budget-summary-strip">
+            <div class="mini-stat-card"><small>TOTAL BUDGETED</small><strong id="budgetTotalCap">₦0.00</strong></div>
+            <div class="mini-stat-card"><small>TOTAL SPENT</small><strong id="budgetTotalSpent">₦0.00</strong></div>
+            <div class="mini-stat-card"><small>REMAINING LIMIT</small><strong id="budgetTotalRemaining">₦0.00</strong></div>
+          </div>
+          <div id="budgetsFullList" class="budget-card-grid"></div>
+        </article>
+
+        <!-- Smart Budget Suggestions (Phase 4) -->
+        <article class="panel budget-recommendations-panel" id="budgetRecommendationsPanel">
+          <div class="heading">
+            <div>
+              <h3>💡 Smart Budget Suggestions</h3>
+              <p>Personalized limits suggested from your recorded spending history (labelled estimates only).</p>
+            </div>
+            <button type="button" class="secondary small" id="refreshBudgetRecsBtn">↻ Recalculate Suggestions</button>
+          </div>
+          <div id="budgetRecommendationsContainer" class="recommendations-grid"></div>
+        </article>
+
+        <!-- Subscriptions & Recurring Bills Tracker -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Subscriptions &amp; Recurring Bills</h3>
+              <p>Track commitments like rent, electricity, data, DStv, and school fees. (Record-keeping only).</p>
+            </div>
+            <button type="button" class="secondary small" id="addBillBtn">+ Add Bill</button>
+          </div>
+          <div class="bills-summary-strip">
+            <div class="mini-stat-card"><small>MONTHLY COMMITMENT</small><strong id="billsTotalMonthly">₦0.00</strong></div>
+            <div class="mini-stat-card"><small>ESSENTIAL COMMITMENTS</small><strong id="billsEssentialMonthly">₦0.00</strong></div>
+            <div class="mini-stat-card"><small>DUE NEXT 7 DAYS</small><strong id="billsUpcomingCount">0 Bills</strong></div>
+          </div>
+          <div id="billsList" class="bills-grid"></div>
+        </article>
+      </section>
+
+      <!-- 4. Savings Goals, Emergency Fund & Ajo View (Phase 5) -->
+      <section id="view-goals" class="dash-view hidden">
+        <!-- Emergency Fund Planner -->
+        <article class="panel emergency-fund-box">
+          <div class="heading">
+            <div>
+              <h3>Emergency Fund Cushion</h3>
+              <p>Buffer covering 1 to 6 months of essential living costs.</p>
+            </div>
+            <button type="button" class="secondary small" id="editEmergencyFundBtn">Update Target</button>
+          </div>
+          <div class="emergency-stats-strip">
+            <div><small>TARGET DURATION</small><strong id="emergencyMonths">3 Months</strong></div>
+            <div><small>MONTHLY ESSENTIAL SPEND</small><strong id="emergencyMonthlyCost">₦120,000.00</strong></div>
+            <div><small>TARGET CUSHION</small><strong id="emergencyTarget">₦360,000.00</strong></div>
+            <div><small>CURRENT BUFFER</small><strong id="emergencyCurrent">₦240,000.00</strong></div>
+          </div>
+          <div class="budget-bar"><span id="emergencyBar" style="width: 66%;"></span></div>
+          <div class="emergency-estimate-box" id="emergencyEstimateBox">
+            <div class="estimate-stats">
+              <span>Savings Pace: <strong id="emergencyPace">₦0.00 / mo</strong></span>
+              <span>Remaining Cushion: <strong id="emergencyRemaining">₦0.00</strong></span>
+              <span>Estimated Completion: <strong id="emergencyEstDate">Calculating...</strong></span>
+            </div>
+            <small class="estimate-disclaimer">ℹ️ Labelled estimate based on recorded monthly cashflow. Tracking only.</small>
+          </div>
+        </article>
+
+        <!-- Ajo & Esusu Rotational Group Savings -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Ajo &amp; Esusu Rotational Savings</h3>
+              <p>Track your group turns, schedules, and payout dates. Note: NaijaPocket does not hold or move money.</p>
+            </div>
+            <button type="button" class="primary small" id="addAjoBtn">+ Add Ajo Group</button>
+          </div>
+          <div id="ajoGroupsList" class="ajo-card-grid"></div>
+        </article>
+
+        <!-- Financial Consistency Challenges (Phase 5) -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>🏆 Financial Consistency Challenges</h3>
+              <p>Build disciplined financial habits. Reward consistency and daily check-ins, not the amount saved. (Does not move money).</p>
+            </div>
+            <button type="button" class="secondary small" id="openAddChallengeBtn">+ Join Challenge</button>
+          </div>
+          <div id="challengesList" class="challenges-grid"></div>
+        </article>
+
+        <!-- Standard Savings Goals -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Personal Savings Milestones</h3>
+              <p>Track targets and record contributions with complete history.</p>
+            </div>
+            <button type="button" class="primary small" id="addGoalFull">+ New goal</button>
+          </div>
+
+          <div class="goals-toolbar">
+            <div class="goals-tabs">
+              <button type="button" class="goals-tab active" data-goal-tab="active">Active Goals (<span id="activeGoalsCount">0</span>)</button>
+              <button type="button" class="goals-tab" data-goal-tab="completed">Completed (<span id="completedGoalsCount">0</span>)</button>
+            </div>
+            <div class="goal-notice-badge">
+              <span>ℹ️</span> Savings contributions are tracking milestones and do not move cash balance.
+            </div>
+          </div>
+
+          <div class="goal-summary-strip">
+            <div class="mini-stat-card"><small>ACTIVE GOALS</small><strong id="goalsCount">0</strong></div>
+            <div class="mini-stat-card"><small>TOTAL SAVED</small><strong id="goalsTotalSaved">₦0.00</strong></div>
+            <div class="mini-stat-card"><small>TOTAL TARGET</small><strong id="goalsTotalTarget">₦0.00</strong></div>
+          </div>
+          <div id="goalsFullList" class="goal-grid-full"></div>
+        </article>
+      </section>
+
+      <!-- 5. Loan & Affordability View (Phase 6) -->
+      <section id="view-loans" class="dash-view hidden">
+        <!-- "Can I Afford It?" Purchase Simulator -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>"Can I Afford It?" Purchase Simulator</h3>
+              <p>Simulate how a major expense affects upcoming essential bills and emergency cushion. (Estimate, not formal advice).</p>
+            </div>
+          </div>
+
+          <div class="afford-sim-grid">
+            <form id="affordForm" class="loan-form">
+              <label>Planned Purchase Price (₦)
+                <input type="number" id="affordPrice" min="0" step="any" value="75000" required placeholder="e.g. 75,000" />
+              </label>
+              <label>Current Available Cash (₦)
+                <input type="number" id="affordBalance" min="0" value="150000" required />
+              </label>
+              <label>Expected Income Arriving Soon (₦)
+                <input type="number" id="affordIncome" min="0" value="50000" />
+              </label>
+              <label>Upcoming Essential Bills &amp; Expenses (₦)
+                <input type="number" id="affordExpenses" min="0" value="80000" />
+              </label>
+              <button type="submit" class="primary auth-submit" id="affordCheckBtn">Simulate Purchase Impact <span>→</span></button>
+            </form>
+
+            <div class="loan-results-card">
+              <div id="affordVerdictBox" class="afford-verdict-box comfortable">
+                <small>SIMULATION RESULT</small>
+                <h3 id="affordVerdictTitle">Comfortable &amp; Safe</h3>
+                <p id="affordVerdictMsg">You can comfortably afford this purchase without compromising your upcoming commitments.</p>
+              </div>
+              <div class="loan-mini-kpis">
+                <div><small>POST-PURCHASE CASH</small><strong id="affordPostCash">₦75,000.00</strong></div>
+                <div><small>PROJECTED BUFFER</small><strong id="affordSafetyBuffer">₦45,000.00</strong></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Standard Loan & Financing Calculator -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Loan &amp; Financing Calculator</h3>
+              <p>Compare Reducing Balance vs Flat Rate interest and view complete amortisation schedules.</p>
+            </div>
+          </div>
+
+          <div class="loan-calc-grid">
+            <form id="loanForm" class="loan-form">
+              <label>Loan Principal (₦)
+                <input type="number" id="loanPrincipal" min="0" step="any" value="100000" required placeholder="e.g. 100,000" />
+              </label>
+              <label>Annual Interest Rate (%)
+                <input type="number" id="loanRate" min="0" max="100" step="0.1" value="12" required placeholder="e.g. 12" />
+              </label>
+              <label>Duration (Months)
+                <input type="number" id="loanDuration" min="1" max="120" value="12" required placeholder="e.g. 12" />
+              </label>
+              <div class="loan-duration-presets">
+                <button type="button" class="preset-btn" data-preset="3">3m</button>
+                <button type="button" class="preset-btn" data-preset="6">6m</button>
+                <button type="button" class="preset-btn active" data-preset="12">12m</button>
+                <button type="button" class="preset-btn" data-preset="24">24m</button>
+              </div>
+              <div class="loan-row-2">
+                <label>Repayment Frequency
+                  <select id="loanFrequency">
+                    <option value="monthly">Monthly</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                </label>
+                <label>Interest Method
+                  <select id="loanMethod">
+                    <option value="reducing">Reducing Balance</option>
+                    <option value="flat">Flat Rate</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="primary auth-submit" id="loanCalculateBtn">Calculate Repayment <span>→</span></button>
+            </form>
+
+            <div class="loan-results-card">
+              <div class="loan-kpi-highlight">
+                <small id="loanPaymentLabel">ESTIMATED PERIODIC REPAYMENT</small>
+                <strong id="loanPeriodicPayment">₦8,884.88</strong>
+              </div>
+              <div class="loan-mini-kpis">
+                <div><small>TOTAL INTEREST</small><strong id="loanTotalInterest">₦6,618.53</strong></div>
+                <div><small>TOTAL REPAYMENT</small><strong id="loanTotalPayment">₦106,618.53</strong></div>
+              </div>
+              <div class="loan-actions-bar">
+                <button type="button" class="secondary small" id="saveLoanScenarioBtn">💾 Save Scenario</button>
+              </div>
+              <div class="loan-disclaimer-box">
+                <span class="disclaimer-icon">ℹ️</span>
+                <p>This calculator provides mathematical estimates for personal financial planning. Real Nigerian lender fees, compounding terms and insurance charges may vary. NaijaPocket is not a lender.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedule-section">
+            <div class="heading">
+              <div>
+                <h4>Amortisation &amp; Repayment Schedule</h4>
+                <p>Detailed periodic breakdown of principal, interest, and remaining balance.</p>
+              </div>
+            </div>
+            <div class="loan-schedule-table-wrap">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th>Starting Balance</th>
+                    <th>Payment</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Ending Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="loanScheduleBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Saved Loan Scenarios (Phase 6) -->
+          <div class="saved-scenarios-section">
+            <div class="heading">
+              <div>
+                <h4>Saved Financing Scenarios</h4>
+                <p>Compare saved options (e.g. cooperative, bank loan, SME credit) side by side.</p>
+              </div>
+            </div>
+            <div id="savedLoanScenariosList" class="saved-scenarios-grid">
+              <div class="empty">No saved loan scenarios yet. Calculate a loan above and click "Save Scenario".</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. Reports & Intelligence View (Phase 7) -->
+      <section id="view-reports" class="dash-view hidden">
+        <!-- Transparent Financial Health Score -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Transparent Financial Health Guide</h3>
+              <p>A supportive, non-shaming 100-point breakdown. (Transparent education only; NOT a credit score).</p>
+            </div>
+            <span id="healthBandBadge" class="badge-normal">Calculating...</span>
+          </div>
+
+          <div class="health-score-grid">
+            <div class="health-total-box">
+              <small>OVERALL SCORE</small>
+              <strong id="healthScoreDisplay">--</strong>
+              <span id="healthCommentary">Record transactions to see your habits reflected here.</span>
+            </div>
+            <div class="health-pillars-list" id="healthPillarsContainer"></div>
+          </div>
+        </article>
+
+        <!-- Business Profitability Summary -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Business Scope Performance</h3>
+              <p>Separating your business revenue from operating expenses (transfers excluded).</p>
+            </div>
+          </div>
+          <div class="budget-summary-strip">
+            <div class="mini-stat-card"><small>BUSINESS REVENUE</small><strong id="bizRevenueDisplay" class="text-green">₦0.00</strong></div>
+            <div class="mini-stat-card"><small>OPERATING EXPENSES</small><strong id="bizExpensesDisplay">₦0.00</strong></div>
+            <div class="mini-stat-card"><small>NET BUSINESS PROFIT</small><strong id="bizProfitDisplay">₦0.00</strong></div>
+          </div>
+        </article>
+
+        <!-- Irregular Income Forecasting (Phase 7 Nigerian-First) -->
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Irregular Income Forecasting &amp; Planning</h3>
+              <p>Predictive estimation from historical patterns to prepare for low-earning dry seasons. (Estimate, not guarantee).</p>
+            </div>
+            <span id="forecastConfidenceBadge" class="badge-normal">Analyzing...</span>
+          </div>
+          <div class="forecast-grid">
+            <div class="forecast-stat-card">
+              <small>PROJECTED MONTHLY INFLOW</small>
+              <strong id="forecastInflowDisplay">₦0.00</strong>
+              <span id="forecastBasisText">Based on weighted historical trailing average</span>
+            </div>
+            <div class="forecast-stat-card">
+              <small>SUGGESTED DRY-MONTH BUFFER</small>
+              <strong id="forecastBufferDisplay">₦0.00</strong>
+              <span>Recommended survival cushion to withstand dry seasons</span>
+            </div>
+            <div class="forecast-stat-card">
+              <small>VOLATILITY RATING</small>
+              <strong id="forecastVolatilityDisplay">Moderate</strong>
+              <span id="forecastVolatilityDesc">Income variance across recent months</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Financial Reports &amp; Analytics</h3>
+              <p>Visual cash flow analytics, savings rate, and category spending.</p>
+            </div>
+            <div class="heading-actions">
+              <select id="reportRangeFilter" class="range-select">
+                <option value="this_month">This Month</option>
+                <option value="last_month">Last Month</option>
+                <option value="last_90_days">Last 90 Days</option>
+                <option value="this_year">This Year</option>
+                <option value="all">All Time</option>
+              </select>
+              <button type="button" class="secondary small" id="exportPdfBtn">📄 Export PDF</button>
+              <button type="button" class="primary small" id="exportCsvBtn">📥 Export Safe CSV</button>
+            </div>
+          </div>
+
+          <div class="reports-stats-grid">
+            <div class="report-kpi">
+              <span class="report-kpi-icon">📈</span>
+              <small>SAVINGS RATE</small>
+              <strong id="repSavingsRate">0%</strong>
+              <p>Of monthly income saved</p>
+            </div>
+            <div class="report-kpi">
+              <span class="report-kpi-icon">💰</span>
+              <small>NET CASH FLOW</small>
+              <strong id="repNetCashflow">₦0.00</strong>
+              <p>Income minus spending</p>
+            </div>
+            <div class="report-kpi">
+              <span class="report-kpi-icon">🏷️</span>
+              <small>TOP SPENDING CATEGORY</small>
+              <strong id="repTopExpense">—</strong>
+              <p id="repTopExpenseAmount">₦0.00</p>
+            </div>
+          </div>
+
+          <div class="report-sections-row">
+            <div class="report-box">
+              <h4>Spending Breakdown by Category</h4>
+              <div id="repCategoryBreakdown" class="category-breakdown-list"></div>
+            </div>
+            <div class="report-box">
+              <h4>Habits &amp; Financial Insights</h4>
+              <div id="repInsightsList" class="insights-list"></div>
+            </div>
+          </div>
+
+          <div class="report-box" style="margin-top: 20px;">
+            <h4>Monthly Income vs Expense Trend</h4>
+            <div id="repMonthlyTrendBars" class="monthly-trend-container"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7. Education Centre View (Phase 7 Nigerian-First) -->
+      <section id="view-education" class="dash-view hidden">
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Nigerian Personal Finance Academy</h3>
+              <p>Short, practical lessons designed for everyday naira life, inflation management, and wealth building.</p>
+            </div>
+          </div>
+          <div class="education-filter-bar">
+            <button type="button" class="filter-pill active" data-edu-cat="all">All Topics</button>
+            <button type="button" class="filter-pill" data-edu-cat="Income Management">Income Management</button>
+            <button type="button" class="filter-pill" data-edu-cat="Borrowing &amp; Debt">Borrowing &amp; Debt</button>
+            <button type="button" class="filter-pill" data-edu-cat="Group Savings">Group Savings</button>
+            <button type="button" class="filter-pill" data-edu-cat="Savings">Emergency &amp; Savings</button>
+            <button type="button" class="filter-pill" data-edu-cat="Budgeting">Budgeting</button>
+            <button type="button" class="filter-pill" data-edu-cat="Business">Business</button>
+            <button type="button" class="filter-pill" data-edu-cat="Financial Discipline">Financial Discipline</button>
+            <button type="button" class="filter-pill" data-edu-cat="Security">Security &amp; Scams</button>
+          </div>
+          <div id="educationLessonsGrid" class="education-grid"></div>
+        </article>
+      </section>
+
+      <!-- Market Intelligence & Forex Board (Phase 7B) -->
+      <section id="view-market" class="dash-view hidden">
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Market &amp; FX Intelligence</h3>
+              <p>Live Naira exchange rates, macroeconomic trends, and educational market data via centralized API registry.</p>
+            </div>
+            <button type="button" class="secondary small" id="refreshMarketIntelBtn">⟳ Refresh Live Rates</button>
+          </div>
+
+          <!-- Currency Board -->
+          <div class="intel-subheading">
+            <b>Naira Exchange Rates (USD, GBP, EUR, CAD)</b>
+            <span class="badge" id="forexFreshnessBadge">Live Rates</span>
+          </div>
+          <div class="currency-grid" id="forexBoardGrid">
+            <div class="currency-card">
+              <div class="curr-top"><span>🇺🇸 USD / NGN</span><b id="rateUSD">—</b></div>
+              <small id="sourceUSD">via ExchangeRate-API</small>
+            </div>
+            <div class="currency-card">
+              <div class="curr-top"><span>🇬🇧 GBP / NGN</span><b id="rateGBP">—</b></div>
+              <small id="sourceGBP">via ExchangeRate-API</small>
+            </div>
+            <div class="currency-card">
+              <div class="curr-top"><span>🇪🇺 EUR / NGN</span><b id="rateEUR">—</b></div>
+              <small id="sourceEUR">via ExchangeRate-API</small>
+            </div>
+            <div class="currency-card">
+              <div class="curr-top"><span>🇨🇦 CAD / NGN</span><b id="rateCAD">—</b></div>
+              <small id="sourceCAD">via ExchangeRate-API</small>
+            </div>
+          </div>
+          <div class="trust-line" id="forexAttributionLine">Attribution: Live rates via ExchangeRate-API. Fallback ECB reference via Frankfurter.</div>
+
+          <!-- Macroeconomic Indicators -->
+          <div class="intel-subheading" style="margin-top:24px;">
+            <b>Nigerian Macroeconomic Indicators</b>
+            <span class="badge-neutral" id="macroFreshnessBadge">Official Open Data</span>
+          </div>
+          <div class="macro-grid">
+            <div class="macro-card">
+              <span>Annual CPI Inflation</span>
+              <strong id="macroInflationRate">—</strong>
+              <small id="macroInflationSource">Source: World Bank Open Data</small>
+            </div>
+            <div class="macro-card">
+              <span>Monetary Policy Context</span>
+              <strong>Benchmark Rates</strong>
+              <small>Central Bank of Nigeria Monetary Tightening</small>
+            </div>
+            <div class="macro-card">
+              <span>Financial Health Score Impact</span>
+              <strong>Automatic Calibration</strong>
+              <small>Buffers adjust to national inflation trends</small>
+            </div>
+          </div>
+
+          <!-- Cryptocurrency Market Snapshot (Educational Awareness Only) -->
+          <div class="intel-subheading" style="margin-top:24px;">
+            <b>Cryptocurrency Market Snapshot (Educational Awareness Only)</b>
+            <span class="badge" id="cryptoFreshnessBadge">Live Data</span>
+          </div>
+          <div class="crypto-grid" id="cryptoBoardGrid">
+            <!-- Dynamic crypto cards injected via loadMarketIntelligence -->
+          </div>
+          <div class="trust-line" id="cryptoAttributionLine">Attribution: Market rates via CoinGecko / Binance. Educational market awareness only; NaijaPocket is a personal record-keeping tool and does not provide crypto custody or trading.</div>
+
+          <!-- Curated News & Educational Market Snapshot -->
+          <div class="intel-subheading" style="margin-top:24px;">
+            <b>Financial Headlines &amp; Educational Market Quotes</b>
+          </div>
+          <div class="intel-row">
+            <div class="intel-news-col">
+              <h4>Curated Market Press</h4>
+              <div id="intelNewsList" class="news-list"></div>
+            </div>
+            <div class="intel-quotes-col">
+              <h4>Educational Benchmarks</h4>
+              <div id="intelQuotesList" class="quotes-list"></div>
+              <div class="educational-disclaimer">
+                ⚠️ <b>Notice:</b> Market indicators and quotes are educational only. NaijaPocket does not provide financial or investment advice. Returns are never guaranteed.
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Authenticated In-App Blog View (Phase 7B) -->
+      <section id="view-blog" class="dash-view hidden">
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>NaijaPocket Editorial &amp; Guides</h3>
+              <p>Practical, human-written personal finance articles and educational explainers.</p>
+            </div>
+            <div class="blog-view-filter">
+              <select id="inAppBlogCategorySelect">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+          </div>
+          <div id="inAppBlogGrid" class="blog-grid"></div>
+        </article>
+      </section>
+
+      <!-- 8. Pocket Coach AI Assistant View (Post-Phase 10 Spec) -->
+      <section id="view-coach" class="dash-view hidden">
+        <article class="panel">
+          <div class="heading">
+            <div>
+              <h3>Pocket Coach (Personal Finance Assistant)</h3>
+              <p>Ask questions about your recorded finances. Answers are tagged with Facts, Estimates and Suggestions.</p>
+            </div>
+            <button type="button" class="secondary small" id="manageCoachConsentBtn">Consent Settings</button>
+          </div>
+
+          <div id="coachConsentBanner" class="trust-banner">
+            <span class="trust-banner-icon">🔒</span>
+            <div>
+              <b>Consent-First Analysis:</b>
+              <p>Pocket Coach analyzes only your signed-in records with explicit permission. It never shares data or offers credit judgements.</p>
+            </div>
+          </div>
+
+          <div class="coach-chat-wrap">
+            <div id="coachChatLogs" class="coach-chat-logs">
+              <div class="coach-msg system">
+                <b>Pocket Coach:</b> Hello! I can help you understand your recorded spending, check if you can afford a purchase, or summarize your budget health. What would you like to know?
+              </div>
+            </div>
+            <form id="coachChatForm" class="coach-chat-input-row">
+              <input type="text" id="coachQuestionInput" placeholder="e.g. How much did I spend this month? Or can I afford ₦50,000?" required />
+              <button type="submit" class="primary">Ask Coach</button>
+            </form>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Entry modal dialog for add/edit transactions, budgets, goals -->
+  <dialog id="entry">
+    <form id="entryForm">
+      <button type="button" class="x" id="close">×</button>
+      <h3 id="entryTitle">Add item</h3>
+      <div id="fields"></div>
+      <button class="primary" id="entrySubmitBtn">Save</button>
+      <p id="entryMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Profile Selector Dialog -->
+  <dialog id="profileDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="profileClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">FINANCIAL PERSONA</div>
+      <h3>Choose Your Financial Profile</h3>
+      <p>Select the persona that best describes you. This tailors suggestions and dashboard emphasis.</p>
+    </div>
+    <div class="profile-options-grid" id="profileOptionsGrid">
+      <label class="profile-card"><input type="radio" name="prof" value="general" checked /> <b>General Personal Finance</b><span>Standard budgeting and savings.</span></label>
+      <label class="profile-card"><input type="radio" name="prof" value="salary_earner" /> <b>Salary Earner</b><span>Focus on monthly payroll allocation.</span></label>
+      <label class="profile-card"><input type="radio" name="prof" value="freelancer" /> <b>Freelancer / Gig Worker</b><span>Irregular income buffer planning.</span></label>
+      <label class="profile-card"><input type="radio" name="prof" value="trader" /> <b>Trader / Market Vendor</b><span>Daily cash flow &amp; inventory tracking.</span></label>
+      <label class="profile-card"><input type="radio" name="prof" value="business_owner" /> <b>Small Business Owner</b><span>Separating business from home money.</span></label>
+      <label class="profile-card"><input type="radio" name="prof" value="student" /> <b>Student</b><span>Managing allowances and campus living.</span></label>
+    </div>
+    <button type="button" class="primary auth-submit" id="saveProfileBtn">Save Persona</button>
+  </dialog>
+
+  <!-- Contribution modal dialog for savings goals (Phase 5) -->
+  <dialog id="contribDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="contribClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">MILESTONE TRACKING</div>
+      <h3 id="contribGoalName">Record Contribution</h3>
+      <p>Record progress toward this goal. Note: This does not deduct from your cash balance.</p>
+    </div>
+    <form id="contribForm">
+      <label>Contribution Amount (₦)
+        <input type="number" id="contribAmount" min="0.01" step="any" required placeholder="e.g. 25000" />
+      </label>
+      <label>Date
+        <input type="date" id="contribDate" required />
+      </label>
+      <label>Note (Optional)
+        <input type="text" id="contribNote" placeholder="e.g. Freelance bonus milestone" />
+      </label>
+      <button type="submit" class="primary auth-submit" id="contribSubmitBtn">Save Contribution <span>→</span></button>
+      <p class="auth-message" id="contribMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Contribution History dialog (Phase 5) -->
+  <dialog id="historyDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="historyClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">GOAL PROGRESS HISTORY</div>
+      <h3 id="historyGoalTitle">Contribution History</h3>
+      <p id="historyGoalSubtitle">All contributions recorded towards this target.</p>
+    </div>
+    <div id="historyListContainer" class="history-list"></div>
+  </dialog>
+
+  <!-- Join / Create Financial Challenge Dialog (Phase 5) -->
+  <dialog id="challengeDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="challengeClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">CONSISTENCY CHALLENGE</div>
+      <h3>Join a Financial Challenge</h3>
+      <p>Select a challenge to build daily consistency. Tracking only — does not move money.</p>
+    </div>
+    <form id="challengeForm" class="auth-form">
+      <label>Challenge Program
+        <select id="challengeTypeSelect">
+          <option value="7_day" data-days="7" data-title="7-Day Momentum Builder">7-Day Momentum Builder (7 Days)</option>
+          <option value="30_day" data-days="30" data-title="30-Day Financial Discipline" selected>30-Day Financial Discipline (30 Days)</option>
+          <option value="52_week" data-days="52" data-title="52-Week Wealth Builder">52-Week Wealth Builder (52 Weeks)</option>
+          <option value="no_spend_week" data-days="7" data-title="Zero Waste Week">Zero Waste Week (7 Days No Unnecessary Spending)</option>
+          <option value="emergency_fund" data-days="30" data-title="Emergency Fund Kickstart">Emergency Fund Kickstart (30 Days)</option>
+        </select>
+      </label>
+      <label>Custom Title (Optional)
+        <input type="text" id="challengeCustomTitle" placeholder="e.g. My 30-Day Savings Sprint" />
+      </label>
+      <button type="submit" class="primary auth-submit" id="challengeSubmitBtn">Start Challenge <span>→</span></button>
+      <p class="auth-message" id="challengeMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Save Loan Scenario Dialog (Phase 6) -->
+  <dialog id="saveScenarioDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="saveScenarioClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">FINANCING PLANNER</div>
+      <h3>Save Loan Scenario</h3>
+      <p>Save this calculation to compare rates, terms and monthly repayments later.</p>
+    </div>
+    <form id="saveScenarioForm" class="auth-form">
+      <label>Scenario Label / Name
+        <input type="text" id="scenarioNameInput" placeholder="e.g. LAPO SME Loan 12m, FirstBank Auto Loan" required maxlength="100" />
+      </label>
+      <button type="submit" class="primary auth-submit" id="confirmSaveScenarioBtn">Save Scenario <span>→</span></button>
+      <p class="auth-message" id="saveScenarioMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Education Lesson Detail Dialog (Phase 7) -->
+  <dialog id="educationLessonDialog" class="auth-dialog wide-dialog">
+    <button type="button" class="dialog-close" id="educationLessonClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow" id="eduLessonCategory">FINANCIAL EDUCATION</div>
+      <h3 id="eduLessonTitle">Lesson Title</h3>
+      <p id="eduLessonMeta">3 min read</p>
+    </div>
+    <div class="edu-lesson-body" id="eduLessonContent" style="margin-top:16px; font-size:13px; line-height:1.7; color:#374151;"></div>
+    <div class="modal-actions" style="margin-top:20px;">
+      <button type="button" class="primary" id="eduLessonDoneBtn">Close Lesson</button>
+    </div>
+  </dialog>
+
+  <!-- Confirm Delete dialog -->
+  <dialog id="confirmDialog" class="auth-dialog confirm-dialog">
+    <div class="auth-intro">
+      <div class="eyebrow danger-text">CONFIRM ACTION</div>
+      <h3 id="confirmTitle">Delete Record</h3>
+      <p id="confirmMessage">Are you sure you want to delete this item? This action cannot be undone.</p>
+    </div>
+    <div class="confirm-btn-row">
+      <button type="button" class="secondary" id="confirmCancelBtn">Cancel</button>
+      <button type="button" class="danger-btn" id="confirmOkBtn">Yes, Delete</button>
+    </div>
+  </dialog>
+  <!-- Tracking Account Modal (Phase 3B) -->
+  <dialog id="accountDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="accountClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">TRACKING ACCOUNT</div>
+      <h3 id="accountModalTitle">Add Tracking Account</h3>
+      <p>Manual balance record for your money. NaijaPocket never connects to banks or asks for credentials.</p>
+    </div>
+    <form id="accountForm">
+      <label>Account Name
+        <input type="text" id="accName" required placeholder="e.g. GTBank Salary, OPay Wallet, Piggyvest Vault" />
+      </label>
+      <label>Account Type
+        <select id="accType">
+          <option value="bank">Bank Account</option>
+          <option value="cash">Cash / Physical Wallet</option>
+          <option value="savings">Savings Vault / Lock</option>
+          <option value="business_cash">Business Till / Cash</option>
+          <option value="other">Other Account</option>
+        </select>
+      </label>
+      <label>Opening Balance (₦)
+        <input type="number" id="accOpeningBalance" min="0" step="any" value="0" required />
+      </label>
+      <button type="submit" class="primary auth-submit" id="saveAccountBtn">Save Account <span>→</span></button>
+      <p class="auth-message" id="accountMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Cash Quick Entry Dialog (Phase 3B) -->
+  <dialog id="cashDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="cashClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">CASH RECORDING</div>
+      <h3>Quick Cash Ledger</h3>
+      <p>Record physical cash movements, ATM withdrawals, and bank deposits.</p>
+    </div>
+    <form id="cashForm">
+      <label>Cash Action
+        <select id="cashAction">
+          <option value="cash_spent">Cash Spent (Expense out of pocket)</option>
+          <option value="cash_received">Cash Received (Hand-to-hand Income)</option>
+          <option value="withdrawn_from_bank">ATM Withdrawal (Bank to Cash Wallet)</option>
+          <option value="deposited_to_bank">Cash Deposit (Cash Wallet to Bank)</option>
+          <option value="moved_between_accounts">Internal Transfer (Between Own Accounts)</option>
+          <option value="cash_kept">Cash Kept (Set Current Cash Balance Note)</option>
+        </select>
+      </label>
+      <label>Amount (₦)
+        <input type="number" id="cashAmount" min="0" step="any" required placeholder="e.g. 5000" />
+      </label>
+      <label id="cashAccountLabel">Cash Account
+        <select id="cashAccountSelect"></select>
+      </label>
+      <label id="bankAccountLabel" class="hidden">Bank Account
+        <select id="bankAccountSelect"></select>
+      </label>
+      <label id="cashCategoryLabel">Category
+        <select id="cashCategorySelect"></select>
+      </label>
+      <label id="cashDescLabel">Description
+        <input type="text" id="cashDescription" placeholder="e.g. Market purchase, Fuel, ATM withdrawal" />
+      </label>
+      <label>Date
+        <input type="date" id="cashDate" required />
+      </label>
+      <button type="submit" class="primary auth-submit" id="saveCashBtn">Save Cash Entry <span>→</span></button>
+      <p class="auth-message" id="cashMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Account Reconciliation Dialog (Phase 3B) -->
+  <dialog id="reconcileDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="reconcileClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">LEDGER RECONCILIATION</div>
+      <h3>Reconcile Account Balance</h3>
+      <p>Compare your recorded balance against your actual statement balance. NaijaPocket never automatically overwrites your entries.</p>
+    </div>
+    <form id="reconcileForm">
+      <label>Account to Reconcile
+        <select id="reconcileAccountSelect" required></select>
+      </label>
+      <label>As-of Statement Date
+        <input type="date" id="reconcileDate" required />
+      </label>
+      <label>Statement Ending Balance (₦)
+        <input type="number" id="reconcileStmtBalance" step="0.01" required placeholder="e.g. 145250.00" />
+      </label>
+      <button type="button" class="secondary" id="runReconcileCheckBtn">Compare Balances</button>
+
+      <div id="reconcileResultBox" class="reconcile-result-box hidden">
+        <div class="reconcile-stat-row">
+          <span>Recorded Balance:</span>
+          <strong id="recRecordedBal">₦0.00</strong>
+        </div>
+        <div class="reconcile-stat-row">
+          <span>Statement Balance:</span>
+          <strong id="recStatementBal">₦0.00</strong>
+        </div>
+        <div class="reconcile-stat-row difference">
+          <span>Difference:</span>
+          <strong id="recDifference">₦0.00</strong>
+        </div>
+        <p id="reconcileVerdictMsg"></p>
+        <label id="reconcileAdjustmentOption" class="hidden">
+          <input type="checkbox" id="reconcileCreateAdj" /> Post a clearly labelled adjustment transaction to balance the ledger
+        </label>
+      </div>
+
+      <button type="submit" class="primary auth-submit hidden" id="reconcileSubmitBtn">Apply Reconciliation <span>→</span></button>
+      <p class="auth-message" id="reconcileMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Income Source Modal (Phase 3) -->
+  <dialog id="incomeSourceDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="incomeSourceClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">INCOME MANAGEMENT</div>
+      <h3 id="incomeSourceModalTitle">Add Income Stream</h3>
+      <p>Organize multiple earning streams with predictable or irregular frequency.</p>
+    </div>
+    <form id="incomeSourceForm">
+      <input type="hidden" id="incomeSourceId" value="" />
+      <label>Stream Name
+        <input type="text" id="incSrcName" required placeholder="e.g. Primary Job Salary, Upwork Writing, Market Stall" />
+      </label>
+      <label>Frequency
+        <select id="incSrcFrequency">
+          <option value="monthly" selected>Monthly (e.g. Regular Salary / Retainer)</option>
+          <option value="weekly">Weekly (e.g. Weekly Wage / Payouts)</option>
+          <option value="daily">Daily (e.g. Daily Market Trading / Transport)</option>
+          <option value="occasional">Occasional / Irregular (e.g. Ad-hoc Projects / Bonuses)</option>
+        </select>
+      </label>
+      <label>Estimated Amount (₦)
+        <input type="number" id="incSrcAmount" min="0" step="any" required placeholder="e.g. 150000" />
+      </label>
+      <button type="submit" class="primary auth-submit" id="saveIncomeSourceBtn">Save Income Stream <span>→</span></button>
+      <p class="auth-message" id="incomeSourceMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Bank Statement Import Dialog (Phase 9B) -->
+  <dialog id="statementImportDialog" class="auth-dialog wide-dialog">
+    <button type="button" class="dialog-close" id="statementClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">UNIVERSAL STATEMENT IMPORTER (BANK-AGNOSTIC)</div>
+      <h3>Import Financial Statement</h3>
+      <p>Works across commercial banks (GTBank, Access, Zenith, FirstBank, Stanbic), fintechs (Moniepoint, OPay, Kuda, PalmPay), OFX, SWIFT MT940, CAMT.053, and Excel.</p>
+    </div>
+
+    <!-- Step 1: Upload Form -->
+    <form id="statementUploadForm">
+      <div class="statement-upload-grid">
+        <label>Tracking Account
+          <select id="statementAccountSelect" required></select>
+        </label>
+        <label>Statement File (CSV, PDF, Excel .xlsx/.xls, OFX, MT940, CAMT.053)
+          <input type="file" id="statementFileInput" accept=".csv, .pdf, .xlsx, .xls, .ofx, .qfx, .qbo, .mt940, .sta, .940, .xml, .txt" required />
+        </label>
+      </div>
+      <div class="import-notice-box">
+        <span>🔒</span>
+        <div>
+          <b>Bank-Agnostic &amp; Secure:</b> Intelligent layout detection automatically identifies columns, institutions, running balances, and multi-currency formats. Scanned PDFs without text will require clear digital exports.
+        </div>
+      </div>
+      <button type="submit" class="primary auth-submit" id="statementUploadBtn">Upload &amp; Extract Transactions <span>→</span></button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="secondary small" id="viewSupportedFormatsBtn" style="font-size:11px;padding:6px 12px;">📋 View Supported Banks &amp; Formats Matrix</button>
+        <button type="button" class="secondary small" id="openHistoryModalBtn" style="font-size:11px;padding:6px 12px;">📜 Import History &amp; Rollback</button>
+      </div>
+      <p class="auth-message" id="statementUploadMessage"></p>
+    </form>
+
+    <!-- Step 1.5: CSV Column Mapping Fallback -->
+    <div id="statementMappingSection" class="statement-review-section hidden">
+      <div class="review-header">
+        <div>
+          <h4>Map Statement Columns</h4>
+          <p>We couldn't automatically detect columns in your file. Select the matching columns below.</p>
+        </div>
+      </div>
+      <form id="statementMappingForm">
+        <div class="statement-upload-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 1rem; gap: 12px;">
+          <label>Date Column <span style="color:var(--danger)">*</span>
+            <select id="mapColDate" required></select>
+          </label>
+          <label>Description Column <span style="color:var(--danger)">*</span>
+            <select id="mapColDesc" required></select>
+          </label>
+          <label>Amount Column (or Single Net Amount)
+            <select id="mapColAmount"></select>
+          </label>
+          <label>Debit / Outflow Column
+            <select id="mapColDebit"></select>
+          </label>
+          <label>Credit / Inflow Column
+            <select id="mapColCredit"></select>
+          </label>
+          <label>Balance Column (Optional)
+            <select id="mapColBalance"></select>
+          </label>
+        </div>
+        <p class="auth-message" id="statementMappingMessage" style="margin-bottom:10px;"></p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="secondary" id="cancelMappingBtn">Back to Upload</button>
+          <button type="submit" class="primary" id="applyMappingBtn">Apply &amp; Extract <span>→</span></button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 2: Review & Approval Staging Screen -->
+    <div id="statementReviewSection" class="statement-review-section hidden">
+      <div class="review-header">
+        <div>
+          <h4>Review Extracted Transactions (<span id="reviewCount">0</span> rows)</h4>
+          <p>Review suggested categories, confidence ratings, and financial reconciliation below.</p>
+        </div>
+        <div class="review-actions">
+          <button type="button" class="secondary small" id="selectAllRowsBtn">Select All</button>
+          <button type="button" class="secondary small" id="deselectDuplicatesBtn">Exclude Duplicates</button>
+        </div>
+      </div>
+
+      <!-- Per-Account Mapping & Reconciliation Sections (Phase F4) -->
+      <div id="perAccountMappingContainer" style="display:none;margin-bottom:12px;gap:10px;flex-direction:column;"></div>
+
+      <!-- Financial Reconciliation Banner -->
+      <div id="statementReconcileBanner" style="margin-bottom:12px;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;display:flex;flex-direction:column;gap:8px;font-size:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-weight:700;color:#1e293b;">🏛️ Institution:</span>
+            <span id="detectedInstitutionBadge" class="health-kpi-pill" style="background:#e0e7ff;color:#3730a3;font-weight:600;">Auto-Detected</span>
+            <span style="font-weight:700;color:#1e293b;margin-left:8px;">💱 Currency:</span>
+            <span id="detectedCurrencyBadge" class="health-kpi-pill" style="background:#f1f5f9;color:#0f172a;font-weight:600;">NGN</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-weight:700;color:#1e293b;">Overall Reconciliation:</span>
+            <span id="reconciliationStatusBadge" class="health-kpi-pill" style="background:#dcfce7;color:#166534;font-weight:700;">Reconciled</span>
+          </div>
+        </div>
+        <div id="reconciliationMetricsRow" style="display:flex;gap:16px;flex-wrap:wrap;color:#475569;border-top:1px dashed #cbd5e1;padding-top:8px;">
+          <span>Opening: <b id="reconOpeningVal">₦0.00</b></span>
+          <span>Inflows (+): <b id="reconCreditsVal" style="color:var(--success, #16a34a);">₦0.00</b></span>
+          <span>Outflows (-): <b id="reconDebitsVal" style="color:var(--danger, #dc2626);">₦0.00</b></span>
+          <span>Calculated Closing: <b id="reconClosingVal">₦0.00</b></span>
+          <span id="reconDiscrepancyValWrapper" style="display:none;">Discrepancy: <b id="reconDiscrepancyVal" style="color:#b91c1c;">₦0.00</b></span>
+        </div>
+      </div>
+
+      <!-- Discrepancy Acknowledgment Alert (Phase F4) -->
+      <div id="reconDiscrepancyBlockAlert" style="display:none;margin-bottom:12px;padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b;font-size:12px;">
+        <div style="font-weight:700;margin-bottom:4px;">⚠️ Reconciliation Discrepancy Detected</div>
+        <p id="reconDiscrepancyBlockMsg" style="margin:0 0 8px 0;line-height:1.4;">One or more statement control totals do not match the extracted rows. To prevent accounting errors, import is blocked until you acknowledge the discrepancy.</p>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
+          <input type="checkbox" id="acknowledgeDiscrepancyCheckbox" />
+          I acknowledge the reconciliation difference and confirm I want to import these transactions.
+        </label>
+      </div>
+
+      <!-- Phase F7: Account Tabs -->
+      <div id="statementAccountTabs" style="display:none;margin-bottom:10px;gap:6px;flex-wrap:wrap;"></div>
+
+      <!-- Phase F7: Search & Filter Toolbar & Bulk Actions -->
+      <div id="statementReviewToolbar" style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#f8fafc;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;">
+        <input type="text" id="statementSearchInput" placeholder="🔍 Search description, counterparty, reference…" style="flex:1;min-width:180px;font-size:12px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;" />
+        <select id="statementStatusFilter" style="font-size:12px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;">
+          <option value="all">All Statuses</option>
+          <option value="needs_review">❓ Needs Review / Low Conf</option>
+          <option value="flagged">⚠️ Flagged (Breaks / Dups / Unpaired)</option>
+          <option value="transfers">🔁 Paired Transfers</option>
+          <option value="income">🟢 Inflows (Income)</option>
+          <option value="expense">🔴 Outflows (Expenses)</option>
+        </select>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <select id="bulkCategorySelect" style="font-size:12px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;max-width:140px;">
+            <option value="">Bulk Category…</option>
+          </select>
+          <button type="button" class="secondary small" id="applyBulkCategoryBtn" style="font-size:11px;">Apply</button>
+        </div>
+      </div>
+
+      <!-- Phase F7: Category Rule Preview Banner -->
+      <div id="ruleMemoryToast" style="display:none;margin-bottom:10px;padding:8px 12px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;font-size:12px;color:#3730a3;justify-content:space-between;align-items:center;"></div>
+
+      <div class="review-table-container">
+        <table class="review-table">
+          <thead>
+            <tr>
+              <th width="40"><input type="checkbox" id="masterRowCheck" checked /></th>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="statementReviewTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="review-footer">
+        <span id="reviewSummaryPill">Selected: 0 rows</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="primary" id="openAiAdvisorBtn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-weight:600;">✨ Gemini AI Advisory (2.5 Pro)</button>
+          <button type="button" class="secondary" id="deleteImportBatchBtn" style="color:var(--danger);border-color:var(--danger);" title="Delete this import batch and optionally rollback transactions">🗑️ Delete Batch</button>
+          <button type="button" class="secondary" id="replaceImportBatchBtn" style="color:#d97706;border-color:#d97706;" title="Replace this batch cleanly and re-extract">🔄 Replace Batch</button>
+          <button type="button" class="secondary" id="cancelImportBtn">Cancel Import</button>
+          <button type="button" class="primary" id="approveImportBtn">Import Approved Rows <span>→</span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Statement Import History Dashboard Dialog (Phase F7) -->
+  <dialog id="statementHistoryDialog" class="auth-dialog wide-dialog">
+    <button type="button" class="dialog-close" id="statementHistoryClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">STATEMENT IMPORT HISTORY &amp; AUDIT</div>
+      <h3>Previous Statement Batches</h3>
+      <p>Inspect previous imports, status, and control counts. Rollback restores your prior account balances and records exactly.</p>
+    </div>
+    <div style="overflow-x:auto;max-height:420px;margin-bottom:14px;">
+      <table class="review-table">
+        <thead>
+          <tr>
+            <th>Import Date</th>
+            <th>File Name</th>
+            <th>Status</th>
+            <th>Total Rows</th>
+            <th>Imported</th>
+            <th>Duplicates</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="statementHistoryTbody"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <!-- Supported Formats Dialog Modal (Phase F8) -->
+  <dialog id="supportedFormatsDialog" class="auth-dialog wide-dialog" style="max-width:880px;">
+    <button type="button" class="dialog-close" id="supportedFormatsClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">HONEST COMPATIBILITY REGISTRY (PHASE F8)</div>
+      <h3>Supported Banking Institutions &amp; Formats</h3>
+      <p>NaijaPocket is bank-agnostic. Support status is verified against real or faithful fixtures with ₦0.00 balance reconciliation.</p>
+    </div>
+    <div style="overflow-x:auto;max-height:60vh;margin-top:12px;">
+      <table class="statement-review-table" style="width:100%;font-size:12px;">
+        <thead>
+          <tr>
+            <th>Institution / Standard</th>
+            <th>Format</th>
+            <th>Extensions</th>
+            <th>Status</th>
+            <th>₦0.00 Reconciled</th>
+            <th>Last Verified</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="supportedFormatsTbody"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <!-- Gemini AI Bank Statement Financial Advisor Dialog -->
+  <dialog id="aiStatementAdvisorDialog" class="auth-dialog wide-dialog">
+    <button type="button" class="dialog-close" id="aiAdvisorClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> GEMINI 2.5 PRO INTELLIGENCE</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3>Bank Statement AI Financial Advisor</h3>
+        <span id="aiAdvisorModelBadge" class="health-kpi-pill" style="background:#e0e7ff;color:#3730a3;font-weight:700;">✨ Gemini 2.5 Pro</span>
+      </div>
+      <p>Pragmatic AI financial audit, spending leak detection, and Nigerian investment guidance.</p>
+    </div>
+
+    <!-- Gemini Live API Connection Bar -->
+    <div id="aiAdvisorApiKeyRow" style="margin-bottom:14px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
+      <span style="font-weight:700;color:#334155;">🔑 Gemini API Key:</span>
+      <div class="pw-wrap" style="flex:1;min-width:220px;">
+        <input type="password" id="geminiApiKeyInput" placeholder="Paste your Gemini API key (AIzaSy...) or save in backend/.env" style="width:100%;padding:6px 44px 6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;" />
+        <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false" data-target="geminiApiKeyInput" tabindex="0">👁</button>
+      </div>
+      <button type="button" class="secondary small" id="saveGeminiApiKeyBtn" style="padding:6px 12px;font-size:12px;font-weight:700;">Connect Live AI</button>
+      <span id="geminiKeyStatusBadge" class="health-kpi-pill" style="font-size:11px;">Checking…</span>
+    </div>
+
+    <!-- Health metric cards -->
+    <div class="advisor-metrics-grid" id="aiAdvisorMetricsGrid">
+      <div class="metric-card">
+        <span class="metric-label">Financial Score</span>
+        <strong id="aiAdvisorScore" class="metric-value" style="color:#059669;">—</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Savings Rate</span>
+        <strong id="aiAdvisorSavingsRate" class="metric-value">—</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Net Cashflow</span>
+        <strong id="aiAdvisorNetCashflow" class="metric-value">—</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Bank Alert &amp; Service Fees</span>
+        <strong id="aiAdvisorBankFees" class="metric-value" style="color:#b45309;">—</strong>
+      </div>
+    </div>
+
+    <!-- AI Markdown Body Container -->
+    <div class="advisor-report-container" id="aiAdvisorReportContent">
+      <div class="loading-state" id="aiAdvisorLoading">
+        <div class="spinner"></div>
+        <p>Analyzing statement records with Gemini AI…</p>
+      </div>
+    </div>
+
+    <!-- Mandatory Safety & Decision Verification Banner -->
+    <div class="trust-banner" style="margin-top:1.25rem;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;">
+      <span class="trust-banner-icon">⚠️</span>
+      <div>
+        <b>Verification Notice (Not Certified Advice):</b>
+        <p id="aiAdvisorDisclaimer">This analysis is generated by AI for educational and personal planning purposes only. Always verify your bank figures and consult a licensed financial professional before making financial or investment decisions.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:1.25rem;gap:8px;">
+      <button type="button" class="secondary" id="closeAiAdvisorBtn">Close Advisory</button>
+    </div>
+  </dialog>
+
+  <!-- Guided Financial Onboarding Dialog (Phase 2 / 3B) -->
+  <dialog id="onboardingDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="onboardingClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">WELCOME TO NAIJAPOCKET</div>
+      <h3>Set Up Your Financial Space</h3>
+      <p>Quick 1-minute setup. Every question is skippable and can be updated anytime.</p>
+    </div>
+    <form id="onboardingForm">
+      <div class="onboarding-step" id="onboardingStep1">
+        <label>Primary Income Source
+          <select id="onbIncomeSource">
+            <option value="salary">Salary / Monthly Employment</option>
+            <option value="freelance">Freelance / Gig Work</option>
+            <option value="business">Trading / Small Business</option>
+            <option value="allowance">Allowance / Family Support</option>
+            <option value="multiple">Multiple Sources</option>
+          </select>
+        </label>
+        <label>How Often Do You Get Paid?
+          <select id="onbIncomeFreq">
+            <option value="monthly">Monthly</option>
+            <option value="weekly">Weekly</option>
+            <option value="daily">Daily</option>
+            <option value="irregular">Irregular / When contract closes</option>
+          </select>
+        </label>
+        <label>Approximate Monthly Inflow Range
+          <select id="onbIncomeRange">
+            <option value="under_100k">Under ₦100,000</option>
+            <option value="100k_300k">₦100,000 – ₦300,000</option>
+            <option value="300k_750k">₦300,000 – ₦750,000</option>
+            <option value="750k_1_5m">₦750,000 – ₦1,500,000</option>
+            <option value="above_1_5m">Above ₦1,500,000</option>
+          </select>
+        </label>
+        <div class="onboarding-accounts-group">
+          <b>Which tracking accounts do you use?</b>
+          <label><input type="checkbox" name="onbAccounts" value="Main Bank Account" checked /> Main Bank Account (Salary / Primary)</label>
+          <label><input type="checkbox" name="onbAccounts" value="Cash / Wallet" checked /> Cash / Physical Wallet</label>
+          <label><input type="checkbox" name="onbAccounts" value="Savings Vault" checked /> Savings Vault (Piggyvest / OPay / Cowrywise)</label>
+          <label><input type="checkbox" name="onbAccounts" value="Business Cash" /> Business Cash / Shop Till</label>
+        </div>
+      </div>
+      <div class="onboarding-btn-row">
+        <button type="button" class="secondary" id="skipOnboardingBtn">Skip for Now</button>
+        <button type="submit" class="primary auth-submit" id="saveOnboardingBtn">Save &amp; Enter Dashboard <span>→</span></button>
+      </div>
+    </form>
+  </dialog>
+  <!-- Notification Preferences Dialog (Phase 8 Brevo) -->
+  <dialog id="notificationPrefsDialog" class="auth-dialog wide-dialog">
+    <button type="button" class="dialog-close" id="notificationPrefsClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">NOTIFICATIONS &amp; ALERTS</div>
+      <h3>Notification Preferences</h3>
+      <p>Configure which automated emails and reminders you want to receive via Brevo.</p>
+    </div>
+    <form id="notificationPrefsForm">
+      <div class="prefs-group">
+        <label class="pref-toggle-label">
+          <input type="checkbox" id="prefMasterEmail" checked />
+          <div>
+            <b>Email Notifications (Master Toggle)</b>
+            <p>Master switch for automated and informational emails.</p>
+          </div>
+        </label>
+        <label class="pref-toggle-label">
+          <input type="checkbox" id="prefBudgetAlerts" checked />
+          <div>
+            <b>Budget Alerts (80% &amp; 100%)</b>
+            <p>Receive alerts when spending reaches 80% or exceeds 100% of a budget.</p>
+          </div>
+        </label>
+        <label class="pref-toggle-label">
+          <input type="checkbox" id="prefSavingsMilestones" checked />
+          <div>
+            <b>Savings Goal Milestones</b>
+            <p>Celebrate reaching 25%, 50%, 75%, and 100% of your targets.</p>
+          </div>
+        </label>
+        <label class="pref-toggle-label">
+          <input type="checkbox" id="prefMonthlySummary" checked />
+          <div>
+            <b>Monthly Summary &amp; Wrap-Up</b>
+            <p>Comprehensive monthly snapshot of income, expenses, and savings rate.</p>
+          </div>
+        </label>
+        <label class="pref-toggle-label">
+          <input type="checkbox" id="prefBillReminders" checked />
+          <div>
+            <b>Upcoming Bill Reminders</b>
+            <p>Notifications for electricity (NEPA), internet, rent, and recurring commitments.</p>
+          </div>
+        </label>
+        <label class="pref-toggle-label">
+          <input type="checkbox" id="prefAjoReminders" checked />
+          <div>
+            <b>Ajo / Esusu Contribution Reminders</b>
+            <p>Reminders when rotational contributions are due and expected payout dates.</p>
+          </div>
+        </label>
+        <label class="pref-toggle-label">
+          <input type="checkbox" id="prefChallengeCheckins" checked />
+          <div>
+            <b>Challenge Streak Check-ins</b>
+            <p>Prompts to maintain your daily check-in habits and savings streaks.</p>
+          </div>
+        </label>
+      </div>
+
+      <div class="trust-banner" style="margin-top:1.25rem; background:#FEE2E2; border:1px solid #FCA5A5; color:#991B1B;">
+        <span class="trust-banner-icon">🔒</span>
+        <div>
+          <b>Essential Security Notice:</b>
+          <p>Password resets, email verification, and account security notices are always delivered to your email regardless of these settings to ensure account safety.</p>
+        </div>
+      </div>
+
+      <div class="confirm-btn-row" style="margin-top:1.25rem;">
+        <button type="button" class="secondary" id="cancelPrefsBtn">Cancel</button>
+        <button type="submit" class="primary auth-submit" id="savePrefsBtn">Save Preferences <span>→</span></button>
+      </div>
+      <p class="auth-message" id="prefsMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- Receipt Attachment Dialog (Phase 9A Cloudflare R2) -->
+  <dialog id="attachReceiptDialog" class="auth-dialog">
+    <button type="button" class="dialog-close" id="attachReceiptClose" aria-label="Close">×</button>
+    <div class="auth-intro">
+      <div class="eyebrow">DOCUMENT STORAGE (R2)</div>
+      <h3>Attach Transaction Receipt</h3>
+      <p>Upload a supporting invoice or receipt for business expense documentation. JPG, PNG, or PDF up to 10MB.</p>
+    </div>
+    <form id="attachReceiptForm">
+      <input type="hidden" id="attachReceiptTxId" />
+      <label>Choose Receipt File (JPG, PNG, PDF - Max 10MB)
+        <input type="file" id="receiptFileInput" accept=".jpg, .jpeg, .png, .pdf" required />
+      </label>
+      <div id="receiptUploadProgress" class="hidden" style="margin: 10px 0; font-size: 12px; color: var(--indigo);">
+        Validating document magic bytes &amp; uploading to private storage...
+      </div>
+      <button type="submit" class="primary auth-submit" id="saveReceiptBtn">Upload &amp; Attach Receipt <span>→</span></button>
+      <p class="auth-message" id="attachReceiptMessage"></p>
+    </form>
+  </dialog>
+</body>
+</html>

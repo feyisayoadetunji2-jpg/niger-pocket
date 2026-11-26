@@ -1,0 +1,64 @@
+{
+  "institution": "Access Bank",
+  "fixture_nature": "synthetic_realistically_faithful",
+  "account_name": "Access Bank Savings Account",
+  "currency": "NGN",
+  "opening_balance": 100000.00,
+  "closing_balance": 165246.25,
+  "total_credit": 70000.00,
+  "total_debit": 4753.75,
+  "net_cashflow": 65246.25,
+  "rows_count": 5,
+  "rows": [
+    {
+      "date": "2026-11-05",
+      "description": "DIVIDEND PAYMENT ACCESS HOLDINGS",
+      "amount": 45000.00,
+      "direction": "credit",
+      "type_label": "interest income",
+      "suggested_kind": "income",
+      "category": "Investment & Savings Interest",
+      "balance": 145000.00
+    },
+    {
+      "date": "2026-11-06",
+      "description": "UBER TRIP LAGOS ISLAND",
+      "amount": 3200.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Transportation",
+      "balance": 141800.00
+    },
+    {
+      "date": "2026-11-07",
+      "description": "AIRTIME PURCHASE MTN 08031234567",
+      "amount": 1500.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Internet and airtime",
+      "balance": 140300.00
+    },
+    {
+      "date": "2026-11-08",
+      "description": "ACCESS SMS ALERT CHARGE",
+      "amount": 53.75,
+      "direction": "debit",
+      "type_label": "bank charge",
+      "suggested_kind": "expense",
+      "category": "Bank fees",
+      "balance": 140246.25
+    },
+    {
+      "date": "2026-11-09",
+      "description": "INWARD TRANSFER FROM CHIDI EZE",
+      "amount": 25000.00,
+      "direction": "credit",
+      "type_label": "income",
+      "suggested_kind": "income",
+      "category": "Other income",
+      "balance": 165246.25
+    }
+  ]
+}

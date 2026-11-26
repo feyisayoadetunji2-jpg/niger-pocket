@@ -1,0 +1,74 @@
+{
+  "institution": "GTBank",
+  "fixture_nature": "synthetic_realistically_faithful",
+  "account_name": "GTBank Current Account",
+  "currency": "NGN",
+  "opening_balance": 50000.00,
+  "closing_balance": 625439.25,
+  "total_credit": 750000.00,
+  "total_debit": 174560.75,
+  "net_cashflow": 575439.25,
+  "rows_count": 6,
+  "rows": [
+    {
+      "date": "2026-11-01",
+      "description": "SALARY TECH VENTURES NIGERIA",
+      "amount": 750000.00,
+      "direction": "credit",
+      "type_label": "income",
+      "suggested_kind": "income",
+      "category": "Salary",
+      "balance": 800000.00
+    },
+    {
+      "date": "2026-11-02",
+      "description": "TRANSFER TO EMEKA OBI - RENT",
+      "amount": 120000.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Rent",
+      "balance": 680000.00
+    },
+    {
+      "date": "2026-11-03",
+      "description": "TRANSFER CHARGE",
+      "amount": 10.75,
+      "direction": "debit",
+      "type_label": "bank charge",
+      "suggested_kind": "expense",
+      "category": "Bank fees",
+      "balance": 679989.25
+    },
+    {
+      "date": "2026-11-03",
+      "description": "STAMP DUTY CHARGE",
+      "amount": 50.00,
+      "direction": "debit",
+      "type_label": "bank charge",
+      "suggested_kind": "expense",
+      "category": "Bank fees",
+      "balance": 679939.25
+    },
+    {
+      "date": "2026-11-05",
+      "description": "POS PURCHASE SHOPRITE LEKKI",
+      "amount": 34500.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Food",
+      "balance": 645439.25
+    },
+    {
+      "date": "2026-11-08",
+      "description": "ATM CASH WITHDRAWAL",
+      "amount": 20000.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Cash Withdrawal",
+      "balance": 625439.25
+    }
+  ]
+}

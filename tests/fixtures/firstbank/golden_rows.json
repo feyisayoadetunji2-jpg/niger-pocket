@@ -1,0 +1,54 @@
+{
+  "institution": "First Bank of Nigeria",
+  "fixture_nature": "synthetic_realistically_faithful",
+  "account_name": "FirstBank Savings Account",
+  "currency": "NGN",
+  "opening_balance": 5000.00,
+  "closing_balance": 121000.00,
+  "total_credit": 134500.00,
+  "total_debit": 18500.00,
+  "net_cashflow": 116000.00,
+  "rows_count": 4,
+  "rows": [
+    {
+      "date": "2026-11-12",
+      "description": "DISBURSEMENT RENMONEY QUICK LOAN",
+      "amount": 100000.00,
+      "direction": "credit",
+      "type_label": "loan disbursement",
+      "suggested_kind": "income",
+      "category": "Loan Disbursement",
+      "balance": 105000.00
+    },
+    {
+      "date": "2026-11-13",
+      "description": "REVERSAL OF FAILED DISPENSED CASH",
+      "amount": 20000.00,
+      "direction": "credit",
+      "type_label": "refund",
+      "suggested_kind": "refund",
+      "category": "Refunds & Reversals",
+      "balance": 125000.00
+    },
+    {
+      "date": "2026-11-14",
+      "description": "REFUND JUMIA RETURNED HEADPHONES",
+      "amount": 14500.00,
+      "direction": "credit",
+      "type_label": "refund",
+      "suggested_kind": "refund",
+      "category": "Refunds & Reversals",
+      "balance": 139500.00
+    },
+    {
+      "date": "2026-11-15",
+      "description": "QUICK LOAN MONTHLY REPAYMENT",
+      "amount": 18500.00,
+      "direction": "debit",
+      "type_label": "loan repayment",
+      "suggested_kind": "expense",
+      "category": "Debt & loans",
+      "balance": 121000.00
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "ground_truth_table": {
+    "wallet": {
+      "opening_balance": 0.0,
+      "total_debits": 447464.94,
+      "debit_count": 58,
+      "total_credits": 447464.94,
+      "credit_count": 57,
+      "closing_balance": 0.0,
+      "row_count": 115
+    },
+    "savings": {
+      "opening_balance": 5016.32,
+      "total_debits": 225664.94,
+      "debit_count": 50,
+      "total_credits": 221856.95,
+      "credit_count": 38,
+      "closing_balance": 1208.33,
+      "row_count": 88
+    },
+    "both": {
+      "opening_balance": 5016.32,
+      "total_debits": 673129.88,
+      "debit_count": 108,
+      "total_credits": 669321.89,
+      "credit_count": 95,
+      "closing_balance": 1208.33,
+      "row_count": 203
+    }
+  },
+  "breakdown": {
+    "external_credits_count": 7,
+    "external_credits_total": 221800.0,
+    "interest_credits_count": 31,
+    "interest_credits_total": 56.95,
+    "external_debits_count": 51,
+    "external_debits_total": 225664.94,
+    "internal_pairs_count": 57,
+    "internal_pairs_amount": 447464.94,
+    "net_change": -3807.99,
+    "final_total_balance": 1208.33
+  },
+  "dashboard": {
+    "income": 221856.95,
+    "expenses": 225664.94,
+    "net": -3807.99,
+    "total_balance": 1208.33
+  },
+  "total_rows_count": 203
+}

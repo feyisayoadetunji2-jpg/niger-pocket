@@ -1,0 +1,54 @@
+{
+  "institution": "PalmPay",
+  "fixture_nature": "synthetic_realistically_faithful",
+  "account_name": "PalmPay Wallet",
+  "currency": "NGN",
+  "opening_balance": 10000.00,
+  "closing_balance": 26625.50,
+  "total_credit": 18625.50,
+  "total_debit": 2000.00,
+  "net_cashflow": 16625.50,
+  "rows_count": 4,
+  "rows": [
+    {
+      "date": "2026-11-20",
+      "description": "PalmPay Daily Cash Interest",
+      "amount": 25.50,
+      "direction": "credit",
+      "type_label": "interest income",
+      "suggested_kind": "income",
+      "category": "Investment & Savings Interest",
+      "balance": 10025.50
+    },
+    {
+      "date": "2026-11-21",
+      "description": "SportyBet Wallet Funding",
+      "amount": 2000.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Gambling & Betting",
+      "balance": 8025.50
+    },
+    {
+      "date": "2026-11-22",
+      "description": "SportyBet Payout Winning",
+      "amount": 18500.00,
+      "direction": "credit",
+      "type_label": "income",
+      "suggested_kind": "income",
+      "category": "Gambling & Betting",
+      "balance": 26525.50
+    },
+    {
+      "date": "2026-11-22",
+      "description": "PalmPay Airtime Cashback Coupon",
+      "amount": 100.00,
+      "direction": "credit",
+      "type_label": "refund",
+      "suggested_kind": "refund",
+      "category": "Refunds & Reversals",
+      "balance": 26625.50
+    }
+  ]
+}

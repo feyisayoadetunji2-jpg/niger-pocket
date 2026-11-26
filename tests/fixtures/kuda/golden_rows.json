@@ -1,0 +1,54 @@
+{
+  "institution": "Kuda Bank",
+  "fixture_nature": "synthetic_realistically_faithful",
+  "account_name": "Kuda Spending Account",
+  "currency": "NGN",
+  "opening_balance": 84700.00,
+  "closing_balance": 93500.00,
+  "total_credit": 15000.00,
+  "total_debit": 6200.00,
+  "net_cashflow": 8800.00,
+  "rows_count": 4,
+  "rows": [
+    {
+      "date": "2026-11-19",
+      "description": "Spend + Save Deposit to Pocket",
+      "amount": 200.00,
+      "direction": "debit",
+      "type_label": "internal transfer",
+      "suggested_kind": "transfer",
+      "category": "Savings & Vault Transfers",
+      "balance": 84500.00
+    },
+    {
+      "date": "2026-11-19",
+      "description": "Transfer to GTBank 0123456789 John Doe",
+      "amount": 5000.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Transfers & Remittance",
+      "balance": 79500.00
+    },
+    {
+      "date": "2026-11-20",
+      "description": "Inflow from PalmPay Jane Smith",
+      "amount": 15000.00,
+      "direction": "credit",
+      "type_label": "income",
+      "suggested_kind": "income",
+      "category": "Other income",
+      "balance": 94500.00
+    },
+    {
+      "date": "2026-11-21",
+      "description": "Airtime purchase 08023456789",
+      "amount": 1000.00,
+      "direction": "debit",
+      "type_label": "expense",
+      "suggested_kind": "expense",
+      "category": "Internet and airtime",
+      "balance": 93500.00
+    }
+  ]
+}

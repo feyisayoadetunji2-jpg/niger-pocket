@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "NaijaPocket",
+    "slug": "naijapocket-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#312E81"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#312E81"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "naijapocket"
+      }
+    }
+  }
+}

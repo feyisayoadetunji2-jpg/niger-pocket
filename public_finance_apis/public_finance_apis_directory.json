@@ -1,0 +1,254 @@
+{
+    "metadata": {
+        "title": "Comprehensive Public Finance & Fintech APIs Directory",
+        "description": "A curated directory of public APIs for financial news, market data, crypto, forex, macroeconomic stats, and banking/fintech services.",
+        "target_product": "NaijaPocket (Niger-Pocket)",
+        "total_categories": 6
+    },
+    "categories": [
+        {
+            "category": "Foreign Exchange (Forex) & Currencies",
+            "description": "Real-time and historical currency exchange rates, multi-currency conversion, and NGN forex tracking.",
+            "apis": [
+                {
+                    "name": "ExchangeRate-API",
+                    "env_variable": "EXCHANGERATE_API_KEY",
+                    "url": "https://www.exchangerate-api.com/",
+                    "description": "Free currency conversion and real-time exchange rates API.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Fixer.io",
+                    "env_variable": "FIXER_API_KEY",
+                    "url": "https://fixer.io/",
+                    "description": "Foreign exchange rates and currency conversion data.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Frankfurter",
+                    "env_variable": "FRANKFURTER_API_URL",
+                    "url": "https://www.frankfurter.app/",
+                    "description": "Open-source API for current and historical exchange rates published by the European Central Bank.",
+                    "auth": "None",
+                    "freemium": true
+                },
+                {
+                    "name": "Open Exchange Rates",
+                    "env_variable": "OPEN_EXCHANGE_RATES_APP_ID",
+                    "url": "https://openexchangerates.org/",
+                    "description": "Real-time and historical exchange rates for over 200 global currencies.",
+                    "auth": "API Key",
+                    "freemium": true
+                }
+            ]
+        },
+        {
+            "category": "Banking, Open Banking & Fintech",
+            "description": "Account connectivity, Nigerian NUBAN bank resolution, transactions, and payment processing.",
+            "apis": [
+                {
+                    "name": "Paystack API",
+                    "env_variable": "PAYSTACK_SECRET_KEY, PAYSTACK_PUBLIC_KEY",
+                    "url": "https://paystack.com/docs/api/",
+                    "description": "Nigeria & African payment gateway, NUBAN account verification, and bank list fetching.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Plaid API",
+                    "env_variable": "PLAID_CLIENT_ID, PLAID_SECRET, PLAID_ENV",
+                    "url": "https://plaid.com/docs/",
+                    "description": "Secure bank account connectivity, balance checks, and transaction categorization.",
+                    "auth": "API Keys / OAuth",
+                    "freemium": true
+                },
+                {
+                    "name": "Yodlee API",
+                    "env_variable": "YODLEE_API_KEY",
+                    "url": "https://developer.yodlee.com/",
+                    "description": "Financial data aggregation and open banking APIs.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Stripe API",
+                    "env_variable": "STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY",
+                    "url": "https://stripe.com/docs/api",
+                    "description": "Global payment processing, subscription billing, and payout management.",
+                    "auth": "API Key",
+                    "freemium": true
+                }
+            ]
+        },
+        {
+            "category": "Macroeconomic & Government Data",
+            "description": "Economic indicators, inflation statistics, central bank interest rates, and regulatory filings.",
+            "apis": [
+                {
+                    "name": "Federal Reserve Economic Data (FRED)",
+                    "env_variable": "FRED_API_KEY",
+                    "url": "https://fred.stlouisfed.org/docs/api/fred/",
+                    "description": "Economic data series including inflation, GDP, interest rates, and employment.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "World Bank Open Data API",
+                    "env_variable": "WORLD_BANK_API_URL",
+                    "url": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information",
+                    "description": "Global economic indicators, Nigerian development metrics, and demographic data.",
+                    "auth": "None",
+                    "freemium": true
+                },
+                {
+                    "name": "IMF Data API",
+                    "env_variable": "IMF_API_URL",
+                    "url": "https://datahelp.imf.org/knowledgebase/articles/667681-using-the-data-api",
+                    "description": "International Monetary Fund economic statistics and global financial indicators.",
+                    "auth": "None",
+                    "freemium": true
+                },
+                {
+                    "name": "SEC EDGAR API",
+                    "env_variable": "SEC_EDGAR_USER_AGENT",
+                    "url": "https://www.sec.gov/edgar/sec-api-documentation",
+                    "description": "US SEC corporate filings, 10-K, 10-Q reports, and company submissions.",
+                    "auth": "User-Agent Header",
+                    "freemium": true
+                }
+            ]
+        },
+        {
+            "category": "Financial News & Sentiment",
+            "description": "Real-time market headlines, financial press feeds, and market sentiment scores.",
+            "apis": [
+                {
+                    "name": "MarketAux",
+                    "env_variable": "MARKETAUX_API_TOKEN",
+                    "url": "https://www.marketaux.com/",
+                    "description": "Real-time stock market news, financial news, and sentiment analysis API.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Alpha Vantage News & Sentiment",
+                    "env_variable": "ALPHA_VANTAGE_API_KEY",
+                    "url": "https://www.alphavantage.co/documentation/#news-sentiment",
+                    "description": "Live and historical market news with sentiment scores for stocks, crypto, and forex.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Finnhub Market News",
+                    "env_variable": "FINNHUB_API_KEY",
+                    "url": "https://finnhub.io/docs/api/market-news",
+                    "description": "Real-time financial market news, company news, and insider sentiment.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "NewsAPI",
+                    "env_variable": "NEWS_API_KEY",
+                    "url": "https://newsapi.org/",
+                    "description": "Worldwide news API covering financial outlets, business headlines, and market trends.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Stocknews API",
+                    "env_variable": "STOCKNEWS_API_KEY",
+                    "url": "https://stocknewsapi.com/",
+                    "description": "Financial news API tailored for stocks and crypto with sentiment tags.",
+                    "auth": "API Key",
+                    "freemium": true
+                }
+            ]
+        },
+        {
+            "category": "Stocks, Equities & Fundamental Data",
+            "description": "Company balance sheets, real-time stock prices, historical tickers, and valuation models.",
+            "apis": [
+                {
+                    "name": "Yahoo Finance (yfinance)",
+                    "env_variable": "YFINANCE_ENABLED",
+                    "url": "https://github.com/ranaroussi/yfinance",
+                    "description": "Open-source Python library to pull stock historical data, financials, and quotes.",
+                    "auth": "None",
+                    "freemium": true
+                },
+                {
+                    "name": "Financial Modeling Prep (FMP)",
+                    "env_variable": "FMP_API_KEY",
+                    "url": "https://site.financialmodelingprep.com/developer/docs",
+                    "description": "Real-time stock prices, income statements, balance sheets, and DCF valuations.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Polygon.io",
+                    "env_variable": "POLYGON_API_KEY",
+                    "url": "https://polygon.io/",
+                    "description": "Real-time and historical data for stocks, options, forex, and crypto.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "IEX Cloud / IEX API",
+                    "env_variable": "IEX_CLOUD_API_KEY",
+                    "url": "https://iexcloud.io/",
+                    "description": "Institutional-grade financial data, stock quotes, and fundamental metrics.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "EOD Historical Data",
+                    "env_variable": "EODHD_API_KEY",
+                    "url": "https://eodhd.com/",
+                    "description": "Fundamental and historical stock data across 60+ global exchanges.",
+                    "auth": "API Key",
+                    "freemium": true
+                }
+            ]
+        },
+        {
+            "category": "Cryptocurrency & Blockchain Data",
+            "description": "Live cryptocurrency prices, token market caps, exchange volume, and blockchain data.",
+            "apis": [
+                {
+                    "name": "CoinGecko API",
+                    "env_variable": "COINGECKO_API_KEY",
+                    "url": "https://www.coingecko.com/en/api",
+                    "description": "Live crypto prices, market caps, volume, exchange data, and historical info.",
+                    "auth": "None / API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "CoinMarketCap API",
+                    "env_variable": "COINMARKETCAP_API_KEY",
+                    "url": "https://coinmarketcap.com/api/",
+                    "description": "Comprehensive cryptocurrency market data and exchange metrics.",
+                    "auth": "API Key",
+                    "freemium": true
+                },
+                {
+                    "name": "Binance Public API",
+                    "env_variable": "BINANCE_API_KEY, BINANCE_API_SECRET",
+                    "url": "https://binance-docs.github.io/apidocs/spot/en/",
+                    "description": "Spot and futures market data, order books, and ticker info.",
+                    "auth": "Optional",
+                    "freemium": true
+                },
+                {
+                    "name": "CryptoCompare API",
+                    "env_variable": "CRYPTOCOMPARE_API_KEY",
+                    "url": "https://min-api.cryptocompare.com/",
+                    "description": "Crypto pricing, streaming order book data, social statistics, and news.",
+                    "auth": "API Key",
+                    "freemium": true
+                }
+            ]
+        }
+    ]
+}

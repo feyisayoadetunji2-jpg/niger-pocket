@@ -1,0 +1,5 @@
+Transaction Date,Type,Details,Amount,Balance,Reference
+2026-11-20,Interest,PalmPay Daily Cash Interest,25.50,10025.50,PLP-INT-001
+2026-11-21,Transfer,SportyBet Wallet Funding,-2000.00,8025.50,PLP-BET-002
+2026-11-22,Transfer,SportyBet Payout Winning,18500.00,26525.50,PLP-WIN-003
+2026-11-22,Reward,PalmPay Airtime Cashback Coupon,100.00,26625.50,PLP-REW-004
